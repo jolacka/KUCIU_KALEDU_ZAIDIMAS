@@ -590,73 +590,217 @@
         const STAGE1_ITEMS = [
             {
                 emoji: KUCIUKAI_SVG,
-                name: "Kūčiukai su aguonų pienu",
-                hint: "Maži traškūs mielinės tešlos kepinėliai su aguonomis",
+                name: "Kūčiukai su aguonpieniu",
+                hint: "Maži kieti kepinėliai su aguonomis, dažnai valgomi su aguonpieniu",
                 isOnTable: true,
-                explanation: "Taip! Tai pagrindinis Kūčių vakaro simbolis. Aguonų pienas gaminamas iš trintų aguonų ir vandens (be karvės pieno!)."
+                explanation: "Taip! Kūčiukai – neatsiejama Kūčių stalo dalis, o aguonpienis gaminamas iš pamirkytų, sumaltų aguonų ir vandens."
             },
             {
                 emoji: "🍗",
-                name: "Kepta Kalėdų antis",
-                hint: "Sultingas paukštienos kepsnys su obuoliais",
+                name: "Kepta Kalėdų antis ar kalakutiena",
+                hint: "Mėsos kepsnys, dažnesnis per Kalėdas",
                 isOnTable: false,
-                explanation: "Teisingai! Mėsos patiekalai valgomi tik pirmąją Kalėdų dieną. Kūčių vakarą laikomasi pasninko."
+                explanation: "Teisingai! Tradiciniai Kūčių valgiai Lietuvoje – pasninko patiekalai be mėsos."
             },
             {
                 emoji: "🐟",
-                name: "Silkė su grybais ir svogūnais",
-                hint: "Tradicinis žuvies ir miško gėrybių patiekalas",
+                name: "Silkė su svogūnais ir aliejumi",
+                hint: "Sūdyta žuvis, vienas populiariausių Kūčių patiekalų",
                 isOnTable: true,
-                explanation: "Puiku! Žuvis ir džiovinti miško grybai – neatsiejama Kūčių stalo dalis, simbolizuojanti gamtos dovanas."
+                explanation: "Puiku! Silkė – vienas populiariausių ir ilgaamžių Kūčių stalo patiekalų, tinkamas pasninkui."
             },
             {
                 emoji: "🍕",
                 name: "Pica su sūriu ir kumpiu",
-                hint: "Šiuolaikinis greitasis maistas",
+                hint: "Šiuolaikinis kepinys su sūriu ir mėsa",
                 isOnTable: false,
-                explanation: "Tikrai taip! Picą palikime kitai dienai – Kūčių vakarą ant stalo nededame nei mėsos, nei sūrio."
+                explanation: "Tikrai taip! Kūčių vakarą ant stalo ruošiami pasninko valgiai be mėsos ir pieno produktų."
             },
             {
                 emoji: "🫓",
                 name: "Kalėdaitis (plotkelė)",
-                hint: "Plonas baltas paplotėlis, kuriuo dalijamasi prieš vakarienę",
+                hint: "Plonas paplotėlis, kuriuo šeima dalijasi Kūčių vakarą",
                 isOnTable: true,
-                explanation: "Teisingai! Dalijimasis kalėdaičiu (plotkele) simbolizuoja susitaikymą, atleidimą ir šeimos vienybę."
+                explanation: "Teisingai! Dalijimasis kalėdaičiu Kūčių vakarą (gruodžio 24 d.) simbolizuoja bendrystę, ramybę ir gerus linkėjimus."
             },
             {
                 emoji: "🥣",
                 name: "Spanguolių kisielius",
-                hint: "Tirštas, rūgštokas raudonų uogų gėrimas",
+                hint: "Tirštas saldžiarūgštis gėrimas iš spanguolių, vandens ir krakmolo",
                 isOnTable: true,
-                explanation: "Taip! Spanguolių kisielius ne tik skanus, bet ir padeda lengviau suvirškinti visus 12 Kūčių patiekalų."
+                explanation: "Taip! Spanguolių kisielius – vienas tradicinių Kūčių stalo gėrimų, kurio tirštumas priklauso nuo krakmolo kiekio."
             },
             {
                 emoji: "🧀",
                 name: "Varškės sūrio pyragas",
-                hint: "Saldus kepinys su varške ir kiaušiniais",
+                hint: "Saldus kepinys su varške",
                 isOnTable: false,
-                explanation: "Šaunu! Kadangi pyrage yra varškės ir kiaušinių, jis priklauso Kalėdų, o ne Kūčių stalui."
+                explanation: "Šaunu! Tai ne pasninko Kūčių valgis, o labiau tinka Kalėdų stalui."
             },
             {
                 emoji: "🌾",
-                name: "Kūčia (virtų kviečių patiekalas)",
-                hint: "Virti grūdai, pagardinti medumi, riešutais ir aguonomis",
+                name: "Kūčia (virtų grūdų patiekalas)",
+                hint: "Iš virtų grūdų, aguonų, medaus, riešutų ir džiovintų vaisių",
                 isOnTable: true,
-                explanation: "Teisingai! Tai pats seniausias apeiginis Kūčių valgis, simbolizuojantis gyvybę, derlių ir amžinybę."
+                explanation: "Teisingai! Kūčia – senovinis apeiginis patiekalas, siejamas su derlingumu, gausa, šeimos vienybe ir protėvių atminimu."
             },
             {
                 emoji: "🍎",
-                name: "Obuoliai, riešutai ir medus",
-                hint: "Sodo ir bityno gėrybės",
+                name: "Džiovinti obuoliai, riešutai ir vaisiai",
+                hint: "Rudenį išsaugotos sodo ir miško gėrybės",
                 isOnTable: true,
-                explanation: "Puikiai! Obuoliai reiškia sveikatą ir grožį, o medus – saldų ir darnų gyvenimą ateinančiais metais."
+                explanation: "Puikiai! Džiovinti obuoliai, riešutai ir džiovinti vaisiai simbolizuoja sveikatą, derlių ir išsaugotą gausą."
             },
             {
                 emoji: "🍫",
                 name: "Pieniškas šokoladas",
-                hint: "Saldumynas su karvės pienu",
+                hint: "Saldumynas su pienu",
                 isOnTable: false,
-                explanation: "Teisingai! Pieniškame šokolade yra pieno produktų, todėl Kūčių vakarą jo atsisakome."
+                explanation: "Teisingai! Kūčių vakarą laikomasi pasninko tradicijų, todėl renkantis patiekalus orientuojamės į pasninko valgius."
+            },
+            {
+                emoji: "🫘",
+                name: "Pupelės, rauginti kopūstai ir burokėlių salotos",
+                hint: "Sotūs ankštinių ir raugintų bei ruoštų daržovių valgiai",
+                isOnTable: true,
+                explanation: "Taip! Pupelės, rauginti kopūstai ir burokėlių salotos padėdavo išsaugoti rudens derlių ir papildydavo pasninko stalą."
+            },
+            {
+                emoji: "🍄",
+                name: "Grybų patiekalas, pyragėliai ir bulvės su kanapine druska",
+                hint: "Džiovinti grybai, pyragėliai su grybais/kopūstais, aguonų pyragas ar bulvės su lupena",
+                isOnTable: true,
+                explanation: "Puiku! Visi šie valgiai – grybai, pyragėliai su grybais ar kopūstais, aguonų vyniotinis ir bulvės su kanapine druska – puošia Kūčių stalą."
+            }
+        ];
+
+        const STAGE2_QUESTIONS = [
+            {
+                emoji: "📅",
+                question: "Kurią dieną Lietuvoje švenčiamos Kūčios?",
+                options: [
+                    "Gruodžio 24-ąją (gruodžio 24 d. vakarą)",
+                    "Gruodžio 25-ąją ryte",
+                    "Gruodžio 31-ąją vakare"
+                ],
+                correct: 0,
+                explanation: "Kūčios Lietuvoje švenčiamos gruodžio 24-osios vakarą – tai Kalėdų išvakarės, kai šeima susirenka prie bendro stalo."
+            },
+            {
+                emoji: "🍽️",
+                question: "Kiek tradicinių patiekalų dažnai ruošiama ant Kūčių stalo ir kokie jie?",
+                options: [
+                    "12 pasninko patiekalų (be mėsos: kūčia, kūčiukai, silkė, grybai, kisielius ir kt.)",
+                    "12 mėsos patiekalų su kepta kalakutiena",
+                    "5 patiekalai tik iš saldumynų"
+                ],
+                correct: 0,
+                explanation: "Ant Kūčių stalo dažnai ruošiama 12 pasninko patiekalų (be mėsos), o pats skaičius siejamas su 12 mėnesių arba 12 apaštalų."
+            },
+            {
+                emoji: "🔮",
+                question: "Kokius Kūčių vakaro burtus seniau naudodavo spėjimams?",
+                options: [
+                    "Batų metimą, šiaudo traukimą, vaško figūrų aiškinimą, obuolio sėklų stebėjimą ir sapnus",
+                    "Fejerverkų leidimą ir dovanų skaičiavimą",
+                    "Tik kompiuterinius žaidimus"
+                ],
+                correct: 0,
+                explanation: "Senieji Kūčių burtai – batų metimas, šiaudo traukimas, vaško figūros, obuolio sėklos ar sapnai – buvo žaismingi simboliniai papročiai."
+            },
+            {
+                emoji: "🏛️",
+                question: "Kada šiaudinių sodų rišimo tradicija įrašyta į UNESCO nematerialaus kultūros paveldo sąrašą ir kokia jos pagrindinė forma?",
+                options: [
+                    "2023 m. gruodžio 5 d.; dažna forma primena rombą (dvi piramides, sujungtas pagrindais)",
+                    "2001 m. sausio 1 d.; pagrindinė forma – kubas",
+                    "2010 m. gegužės 9 d.; rišama tik iš popieriaus"
+                ],
+                correct: 0,
+                explanation: "2023 m. gruodžio 5 d. šiaudinių sodų rišimo tradicija įrašyta į UNESCO sąrašą; šiaudai dažniausiai rugių ar javų, o forma neretai primena rombą."
+            },
+            {
+                emoji: "✂️",
+                question: "Kas būdinga lietuviškiems popieriaus karpiniams?",
+                options: [
+                    "Išlanksčius sulankstytą ir iškarpytą popierių atsiveria simetriškas ornamentas, o vienas atpažįstamiausių motyvų – „Gyvybės medis“",
+                    "Jie gaminami tik iš metalo lakštų be lankstymo",
+                    "Išlanksčius raštas visada išnyksta"
+                ],
+                correct: 0,
+                explanation: "Lietuviškuose popieriaus karpiniuose išlanksčius popierių atsiveria simetriškas ornamentas, o „Gyvybės medis“ – vienas atpažįstamiausių motyvų."
+            },
+            {
+                emoji: "🎄",
+                question: "Kada, pagal pristatymo skaidres, pirmą kartą paminėta Kalėdų eglutė Lietuvoje ir kuo ją puošdavo?",
+                options: [
+                    "1853 m. Vainute paminėjo Antanas Baranauskas; puošdavo obuoliukais, riešutais, saldainiais, sausainiais ir šiaudiniais žaisliukais",
+                    "1700 m. Vilniuje; puošdavo tik elektrinėmis lemputėmis",
+                    "1950 m. Klaipėdoje; puošdavo tik plastiku"
+                ],
+                correct: 0,
+                explanation: "Kalėdų eglutę Lietuvoje 1853 m. Vainute užrašuose paminėjo Antanas Baranauskas, o puošdavo natūraliais ir rankų darbo papuošimais."
+            },
+            {
+                emoji: "🇮🇪",
+                question: "Kuo skiriasi Kūčių ir Kalėdų tradicijos Lietuvoje bei Airijoje?",
+                options: [
+                    "Lietuvoje svarbios gruodžio 24 d. Kūčios ir pasninkas, o Airijoje pagrindinė šventė – gruodžio 25 d., kur vaikai palieka sausainius, pieną ir laišką Santa Claus",
+                    "Airijoje Kūčios švenčiamos gruodžio 24 d. su 12 pasninko patiekalų, o Lietuvoje – gruodžio 25 d.",
+                    "Šiose šalyse nėra jokių skirtumų ar panašumų"
+                ],
+                correct: 0,
+                explanation: "Lietuvoje akcentuojamos gruodžio 24 d. Kūčios ir pasninko stalas, o Airijoje pagrindinė diena – gruodžio 25 d., kai vaikai palieka sausainius, pieną ir laišką Santa Claus."
+            }
+        ];
+
+        const STAGE3_WORDS = [
+            {
+                word: "KALĖDAITIS",
+                emoji: "🫓",
+                clue: "Paplotėlis, kuriuo Kūčių vakarą (gruodžio 24 d.) šeima dalijasi linkėdama gero ir ramybės.",
+                fact: "Dalijimasis kalėdaičiu Kūčių vakarą simbolizuoja šeimos bendrystę, gerus linkėjimus ir taiką."
+            },
+            {
+                word: "KŪČIUKAI",
+                emoji: KUCIUKAI_SVG,
+                clue: "Maži kieti kepinėliai su aguonomis, dažnai valgomi su aguonpieniu.",
+                fact: "Kūčiukai kartu su aguonpieniu – vienas ryškiausių lietuviško Kūčių stalo akcentų."
+            },
+            {
+                word: "SODAS",
+                emoji: "✨",
+                clue: "Tradicinė erdvinė puošmena iš rugių ar javų šiaudelių (2023 m. gruodžio 5 d. įtraukta į UNESCO paveldą).",
+                fact: "Šiaudinių sodų rišimo tradicija 2023 m. gruodžio 5 d. įrašyta į UNESCO nematerialaus kultūros paveldo sąrašą."
+            },
+            {
+                word: "KARPINYS",
+                emoji: "✂️",
+                clue: "Iš popieriaus lankstant ir kerpant kuriamas simetriškas ornamentas (pvz., „Gyvybės medis“).",
+                fact: "Išlanksčius sulankstytą ir iškarpytą popierių atsiveria simetriškas ornamentas."
+            }
+        ];
+
+        const STRAW_PREDICTIONS = [
+            {
+                visual: "🌾✨",
+                title: "Ilgas Kūčių šiaudas!",
+                text: "Pagal senolių spėjimus, ilgas šiaudas žada ilgą, gražų ir sėkmingą kelią – tegu ateinantys metai būna kupini žinių, džiaugsmo ir gerų darbų!"
+            },
+            {
+                visual: "🌿🌟",
+                title: "Šakotas šiaudas!",
+                text: "Šakotas šiaudas primena įvairius gyvenimo kelius ir naujas patirtis – laukia įdomūs atradimai, draugystės ir šiltos akimirkos su artimaisiais."
+            },
+            {
+                visual: "🌾💛",
+                title: "Tvirtas javų šiaudas!",
+                text: "Kaip tvirti rugių ar javų šiaudeliai sodui, taip ir tau linkime stiprybės, darnos, kūrybiškumo bei jaukios šventinės šviesos."
+            },
+            {
+                visual: "✨🌾",
+                title: "Šviesus šiaudas!",
+                text: "Po žiemos saulėgrįžos dienos ilgėja ir šviesos daugėja – tegu ateinantys metai tau atneša ramybę, sveikatą ir gausą!"
             }
         ];
 
