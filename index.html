@@ -4,32 +4,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kūčių ir Kalėdų Nuotykis: 12 Stebuklų Kelionė</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
     <style>
+        /* =========================================================
+           1. PAGRINDINIAI KINTAMIEJI IR ŠVENTINĖ PALETĖ
+           ========================================================= */
         :root {
-            --bg-night: #0b192c;
-            --bg-forest: #122b26;
-            --gold-warm: #f6c945;
-            --gold-glow: rgba(246, 201, 69, 0.45);
-            --cream-snow: #fdfbf7;
+            --pine-dark: #143626;
+            --pine-mid: #1d4a35;
+            --pine-light: #2a6348;
+            --cream-cloth: #FAF6EE;
+            --cream-card: #FFFDF9;
+            --gold-accent: #C59B27;
+            --gold-light: #E8C766;
+            --gold-pale: #F9F1D8;
+            --berry-red: #A62C2B;
+            --berry-dark: #7D1E1D;
+            --text-dark: #1F2923;
+            --text-muted: #52635A;
+            --shadow-soft: 0 14px 35px rgba(8, 24, 16, 0.35);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            font-family: 'Nunito', sans-serif;
-            background: radial-gradient(circle at top, #17344d 0%, #0b192c 55%, #081318 100%);
-            color: var(--cream-snow);
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: radial-gradient(circle at top center, #1f4f38 0%, var(--pine-dark) 65%, #0c2218 100%);
+            color: var(--text-dark);
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 14px;
             overflow-x: hidden;
-            user-select: none;
+            position: relative;
         }
 
-        .font-festive {
-            font-family: 'Cinzel Decorative', serif;
+        h1, h2, .font-serif {
+            font-family: 'Playfair Display', Georgia, serif;
         }
 
-        /* Snaigių animacija */
-        #snow-canvas {
+        /* =========================================================
+           2. CSS KRINTANČIŲ SNAIGIŲ ANIMACIJA
+           ========================================================= */
+        .snow-container {
             position: fixed;
             top: 0;
             left: 0;
@@ -37,1424 +65,2465 @@
             height: 100%;
             pointer-events: none;
             z-index: 1;
+            overflow: hidden;
         }
 
-        /* Stiklo ir šilto aukso rėmelio kortelė */
-        .folk-card {
-            background: rgba(16, 37, 46, 0.85);
-            backdrop-filter: blur(12px);
-            border: 2px solid rgba(246, 201, 69, 0.35);
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), inset 0 0 20px rgba(246, 201, 69, 0.08);
+        .snowflake {
+            position: absolute;
+            top: -30px;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 1.1rem;
+            user-select: none;
+            animation: fall linear infinite;
         }
 
-        /* Šiaudinio sodo sukimasis */
-        @keyframes floatRotate {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-8px) rotate(4deg); }
-        }
-        .sodas-anim {
-            animation: floatRotate 6s ease-in-out infinite;
-        }
-
-        /* Švelnus žvakės mirgėjimas */
-        @keyframes candleGlow {
-            0%, 100% { filter: drop-shadow(0 0 8px rgba(246, 201, 69, 0.7)); transform: scale(1); }
-            50% { filter: drop-shadow(0 0 16px rgba(255, 180, 50, 0.95)); transform: scale(1.04); }
-        }
-        .candle-glow {
-            animation: candleGlow 3s ease-in-out infinite;
-        }
-
-        /* Kortelės atsiradimo animacija */
-        @keyframes popIn {
-            0% { opacity: 0; transform: scale(0.92) translateY(12px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        .pop-in {
-            animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        @keyframes fall {
+            0% {
+                transform: translateY(-30px) rotate(0deg) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.85;
+            }
+            90% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg) translateX(25px);
+                opacity: 0;
+            }
         }
 
-        /* Klaidos krustelėjimas */
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-8px); }
-            75% { transform: translateX(8px); }
-        }
-        .shake {
-            animation: shake 0.35s ease-in-out;
+        /* =========================================================
+           3. VIRŠUTINĖ JUOSTA IR PAGRINDINĖ KORTELĖ
+           ========================================================= */
+        .top-bar {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 820px;
+            background: rgba(20, 54, 38, 0.88);
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(197, 155, 39, 0.5);
+            border-radius: var(--radius-md);
+            padding: 10px 16px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            color: var(--cream-cloth);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
         }
 
-        /* Šventiniai mygtukai */
-        .btn-gold {
-            background: linear-gradient(135deg, #f6c945 0%, #d99b26 100%);
-            color: #13212e;
-            box-shadow: 0 4px 15px rgba(246, 201, 69, 0.35);
+        .top-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(232, 199, 102, 0.45);
+            color: var(--cream-cloth);
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.92rem;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             transition: all 0.2s ease;
         }
-        .btn-gold:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(246, 201, 69, 0.55);
+
+        .top-btn:hover {
+            background: rgba(197, 155, 39, 0.28);
+            border-color: var(--gold-light);
         }
-        .btn-gold:active:not(:disabled) {
+
+        .status-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stage-pill {
+            background: rgba(166, 44, 43, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 999px;
+            letter-spacing: 0.3px;
+        }
+
+        .score-pill {
+            background: var(--gold-pale);
+            color: var(--pine-dark);
+            border: 2px solid var(--gold-accent);
+            font-weight: 900;
+            font-size: 0.98rem;
+            padding: 4px 14px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: transform 0.2s ease;
+        }
+
+        .score-pill.bump {
+            transform: scale(1.14);
+        }
+
+        .main-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 820px;
+            margin: auto 0;
+        }
+
+        .screen-card {
+            background: var(--cream-cloth);
+            border: 3px solid var(--gold-accent);
+            border-radius: var(--radius-lg);
+            padding: 26px 22px;
+            box-shadow: var(--shadow-soft), inset 0 0 0 6px rgba(197, 155, 39, 0.14);
+            animation: cardAppear 0.35s ease-out;
+        }
+
+        @media (min-width: 640px) {
+            .screen-card {
+                padding: 36px 40px;
+            }
+        }
+
+        @keyframes cardAppear {
+            from { opacity: 0; transform: translateY(14px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* =========================================================
+           4. MYGTUKAI IR ĮVESTIES LAUKAI
+           ========================================================= */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--berry-red) 0%, var(--berry-dark) 100%);
+            color: #fff;
+            border: 2px solid var(--gold-accent);
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 1.08rem;
+            padding: 15px 28px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 6px 18px rgba(166, 44, 43, 0.32);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(166, 44, 43, 0.42);
+        }
+
+        .btn-primary:active:not(:disabled) {
             transform: translateY(1px);
         }
 
-        /* Šiaudo traukimo animacija */
-        .straw-item {
-            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s;
+        .btn-gold {
+            background: linear-gradient(135deg, #d8ae36 0%, var(--gold-accent) 100%);
+            color: #14281d;
+            border: 2px solid #9f7916;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 1rem;
+            padding: 13px 24px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(197, 155, 39, 0.3);
+            transition: all 0.18s ease;
+        }
+
+        .btn-gold:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+
+        .btn-green {
+            background: linear-gradient(135deg, var(--pine-light) 0%, var(--pine-dark) 100%);
+            color: var(--cream-cloth);
+            border: 2px solid var(--gold-accent);
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 1rem;
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.18s ease;
+        }
+
+        .btn-green:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(20, 54, 38, 0.3);
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: var(--pine-dark);
+            border: 2px solid rgba(20, 54, 38, 0.25);
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.95rem;
+            padding: 11px 18px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .btn-outline:hover:not(:disabled) {
+            border-color: var(--gold-accent);
+            background: var(--gold-pale);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* =========================================================
+           5. PRADŽIOS EKRANAS
+           ========================================================= */
+        .start-header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .subtitle-tag {
+            display: inline-block;
+            background: var(--gold-pale);
+            color: var(--berry-red);
+            border: 1.5px solid var(--gold-accent);
+            font-weight: 800;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .main-title {
+            font-size: 1.85rem;
+            line-height: 1.2;
+            color: var(--pine-dark);
+            margin-bottom: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .main-title {
+                font-size: 2.45rem;
+            }
+        }
+
+        .main-title span {
+            color: var(--berry-red);
+        }
+
+        .intro-text {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .name-box {
+            max-width: 400px;
+            margin: 22px auto;
+            text-align: left;
+        }
+
+        .name-box label {
+            display: block;
+            font-weight: 800;
+            font-size: 0.88rem;
+            color: var(--pine-dark);
+            margin-bottom: 6px;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 13px 16px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--pine-dark);
+            background: #fff;
+            border: 2px solid var(--gold-accent);
+            border-radius: var(--radius-sm);
+            outline: none;
+            transition: box-shadow 0.2s;
+        }
+
+        .name-input:focus {
+            box-shadow: 0 0 0 4px rgba(197, 155, 39, 0.25);
+        }
+
+        .start-actions {
+            text-align: center;
+            margin-bottom: 26px;
+        }
+
+        .stage-select-box {
+            border-top: 2px dashed rgba(197, 155, 39, 0.45);
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        .stage-select-label {
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .stage-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .stage-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .stage-mini-btn {
+            background: #fff;
+            border: 2px solid rgba(20, 54, 38, 0.18);
+            border-radius: var(--radius-md);
+            padding: 14px 12px;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .stage-mini-btn:hover {
+            border-color: var(--gold-accent);
+            background: var(--gold-pale);
+            transform: translateY(-2px);
+        }
+
+        .stage-mini-icon {
+            font-size: 1.7rem;
+            flex-shrink: 0;
+        }
+
+        .stage-mini-title {
+            font-weight: 900;
+            font-size: 0.92rem;
+            color: var(--pine-dark);
+        }
+
+        .stage-mini-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* =========================================================
+           6. ETAPŲ ANTRAŠTĖS IR KORTELĖS
+           ========================================================= */
+        .stage-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(197, 155, 39, 0.3);
+        }
+
+        .stage-kicker {
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--berry-red);
+            letter-spacing: 0.8px;
+        }
+
+        .stage-heading {
+            font-size: 1.45rem;
+            color: var(--pine-dark);
+        }
+
+        .progress-badge {
+            background: var(--pine-dark);
+            color: var(--gold-light);
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .stage-instruction {
+            font-size: 0.96rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        /* I ETAPAS: PATIEKALO KORTELĖ */
+        .dish-card {
+            background: #fff;
+            border: 2.5px solid rgba(197, 155, 39, 0.55);
+            border-radius: var(--radius-md);
+            padding: 22px 18px;
+            text-align: center;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 18px rgba(20, 54, 38, 0.08);
+            transition: border-color 0.25s, background-color 0.25s;
+        }
+
+        .dish-card.correct-card {
+            border-color: #218838;
+            background: #f1fbf3;
+        }
+
+        .dish-card.wrong-card {
+            border-color: var(--berry-red);
+            background: #fdf2f2;
+            animation: shake 0.35s ease;
+        }
+
+        .svg-stage-box {
+            width: 140px;
+            height: 120px;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dish-title {
+            font-size: 1.38rem;
+            font-weight: 900;
+            color: var(--pine-dark);
+            margin-bottom: 4px;
+        }
+
+        .dish-subtitle {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .choice-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 560px) {
+            .choice-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* GRĮŽTAMASIS RYŠYS (PAAIŠKINIMAS) */
+        .feedback-box {
+            border-radius: var(--radius-md);
+            padding: 16px 18px;
+            margin-top: 10px;
+            border: 2px solid;
+            animation: cardAppear 0.25s ease-out;
+        }
+
+        .feedback-box.ok {
+            background: #eaf7ed;
+            border-color: #28a745;
+            color: #154722;
+        }
+
+        .feedback-box.info {
+            background: #fdf2f2;
+            border-color: var(--berry-red);
+            color: #5c1615;
+        }
+
+        .fb-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 900;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+        }
+
+        .fb-body {
+            font-size: 0.95rem;
+            line-height: 1.55;
+            margin-bottom: 14px;
+        }
+
+        .fb-footer {
+            text-align: right;
+        }
+
+        /* =========================================================
+           7. II ETAPAS: VIKTORINA
+           ========================================================= */
+        .quiz-question-box {
+            background: #fff;
+            border: 2px solid rgba(197, 155, 39, 0.5);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .quiz-q-tag {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--gold-accent);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .quiz-q-text {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: var(--pine-dark);
+            line-height: 1.45;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .quiz-opt-btn {
+            width: 100%;
+            background: #fff;
+            border: 2px solid rgba(20, 54, 38, 0.2);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            text-align: left;
+            font-family: inherit;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.18s ease;
+        }
+
+        .quiz-opt-btn:hover:not(:disabled) {
+            border-color: var(--gold-accent);
+            background: var(--gold-pale);
+        }
+
+        .quiz-opt-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--pine-dark);
+            color: var(--gold-light);
+            font-weight: 900;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .quiz-opt-btn.opt-correct {
+            background: #e6f7ea;
+            border-color: #218838;
+            color: #12421e;
+        }
+
+        .quiz-opt-btn.opt-correct .quiz-opt-letter {
+            background: #218838;
+            color: #fff;
+        }
+
+        .quiz-opt-btn.opt-wrong {
+            background: #fceaea;
+            border-color: var(--berry-red);
+            color: #6b1615;
+            animation: shake 0.35s ease;
+        }
+
+        .quiz-opt-btn.opt-wrong .quiz-opt-letter {
+            background: var(--berry-red);
+            color: #fff;
+        }
+
+        /* =========================================================
+           8. III ETAPAS: SLAPTAS KALĖDŲ ŽODIS
+           ========================================================= */
+        .word-clue-box {
+            background: #fff;
+            border: 2px solid rgba(197, 155, 39, 0.5);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .word-svg-wrap {
+            width: 110px;
+            height: 95px;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .word-clue-label {
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--berry-red);
+            letter-spacing: 0.8px;
+            margin-bottom: 4px;
+        }
+
+        .word-clue-text {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--pine-dark);
+            line-height: 1.45;
+        }
+
+        .slots-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 7px;
+            margin-bottom: 20px;
+            min-height: 54px;
+        }
+
+        .slots-container.shake-slots {
+            animation: shake 0.35s ease;
+        }
+
+        .letter-slot {
+            width: 42px;
+            height: 50px;
+            border-radius: 11px;
+            font-family: inherit;
+            font-size: 1.35rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        @media (min-width: 640px) {
+            .letter-slot {
+                width: 48px;
+                height: 56px;
+                font-size: 1.5rem;
+            }
+        }
+
+        .letter-slot.empty {
+            background: #fff;
+            border: 2.5px dashed var(--gold-accent);
+            color: transparent;
+            cursor: default;
+        }
+
+        .letter-slot.filled {
+            background: var(--gold-light);
+            border: 2.5px solid #9c7615;
+            color: var(--pine-dark);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .letter-slot.filled:hover:not(.locked) {
+            transform: translateY(-2px);
+            background: #f2d57c;
+        }
+
+        .letter-slot.locked {
+            background: #d4edda;
+            border: 2.5px solid #218838;
+            color: #155724;
+            cursor: default;
+        }
+
+        .letters-pool {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .pool-tile {
+            width: 44px;
+            height: 50px;
+            border-radius: 11px;
+            background: var(--pine-dark);
+            color: var(--cream-cloth);
+            border: 2px solid var(--gold-accent);
+            font-family: inherit;
+            font-size: 1.35rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(20, 54, 38, 0.25);
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        @media (min-width: 640px) {
+            .pool-tile {
+                width: 50px;
+                height: 56px;
+                font-size: 1.5rem;
+            }
+        }
+
+        .pool-tile:hover:not(:disabled) {
+            transform: translateY(-3px);
+            background: var(--pine-light);
+        }
+
+        .pool-tile:disabled {
+            opacity: 0.22;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .word-tools {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        /* =========================================================
+           9. FINALO EKRANAS: ŠIAUDO BURTAS IR VARDINIS DIPLOMAS
+           ========================================================= */
+        .finale-wrap {
+            text-align: center;
+        }
+
+        .straw-box {
+            background: linear-gradient(180deg, #f3ebd9 0%, #e7dcc4 100%);
+            border: 2px solid var(--gold-accent);
+            border-radius: var(--radius-md);
+            padding: 20px 16px;
+            margin-bottom: 24px;
+        }
+
+        .straw-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            color: var(--pine-dark);
+            margin-bottom: 6px;
+        }
+
+        .straw-box p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .tablecloth-stage {
+            max-width: 360px;
+            margin: 0 auto;
+            padding-top: 10px;
+        }
+
+        .straws-row {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            margin-bottom: -4px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .straw-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 4px;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .straw-btn:hover {
+            transform: translateY(-12px);
+        }
+
+        .straw-btn.pulled {
+            transform: translateY(-32px) scale(1.1);
+        }
+
+        .straw-stalk {
+            width: 12px;
+            border-radius: 6px 6px 0 0;
+            background: linear-gradient(90deg, #d4a72c 0%, #f5d76e 50%, #b88b14 100%);
+            border: 1.5px solid #8c6708;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .straw-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--pine-dark);
+            margin-top: 4px;
+        }
+
+        .white-cloth {
+            position: relative;
+            z-index: 3;
+            background: #FFFFFF;
+            border: 2px solid #dfd7c8;
+            border-bottom: 5px solid var(--berry-red);
+            border-radius: 12px;
+            padding: 14px;
+            font-weight: 900;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--pine-dark);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        .straw-wish-card {
+            margin-top: 16px;
+            background: #fff;
+            border: 2px solid var(--gold-accent);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            animation: cardAppear 0.3s ease-out;
+        }
+
+        .straw-wish-title {
+            font-weight: 900;
+            color: var(--berry-red);
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .straw-wish-text {
+            font-size: 0.95rem;
+            color: var(--pine-dark);
+            line-height: 1.5;
+        }
+
+        /* VARDINIS DIPLOMAS */
+        .diploma-card {
+            background: radial-gradient(circle at center, #FFFDF8 0%, #F7EFE0 100%);
+            border: 4px double var(--gold-accent);
+            border-radius: var(--radius-lg);
+            padding: 26px 20px;
+            margin-bottom: 22px;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(20, 54, 38, 0.15);
+        }
+
+        .diploma-decor {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 10px;
+        }
+
+        .diploma-kicker {
+            font-size: 0.82rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            color: var(--gold-accent);
+            margin-bottom: 6px;
+        }
+
+        .diploma-title {
+            font-size: 1.7rem;
+            color: var(--berry-red);
+            margin-bottom: 10px;
+        }
+
+        .diploma-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--pine-dark);
+            border-bottom: 2px solid var(--gold-accent);
+            display: inline-block;
+            padding: 2px 22px 6px;
+            margin-bottom: 12px;
+        }
+
+        .diploma-text {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            max-width: 480px;
+            margin: 0 auto 14px;
+            line-height: 1.5;
+        }
+
+        .diploma-score-box {
+            display: inline-block;
+            background: var(--pine-dark);
+            color: var(--gold-light);
+            font-weight: 900;
+            font-size: 1.15rem;
+            padding: 8px 22px;
+            border-radius: 999px;
+            border: 2px solid var(--gold-accent);
+        }
+
+        .finale-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        @media (min-width: 560px) {
+            .finale-buttons {
+                flex-direction: row;
+            }
+        }
+
+        /* =========================================================
+           10. PATVIRTINIMO MODALINIS LANGAS IR ANIMACIJOS
+           ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 26, 18, 0.75);
+            backdrop-filter: blur(4px);
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: var(--cream-cloth);
+            border: 3px solid var(--gold-accent);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            max-width: 380px;
+            width: 100%;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            animation: cardAppear 0.25s ease-out;
+        }
+
+        .modal-box h3 {
+            color: var(--pine-dark);
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        .modal-box p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-7px); }
+            75% { transform: translateX(7px); }
+        }
+
+        .footer-note {
+            position: relative;
+            z-index: 10;
+            margin-top: 16px;
+            color: rgba(250, 246, 238, 0.72);
+            font-size: 0.8rem;
+            text-align: center;
         }
     </style>
 </head>
-<body class="relative flex flex-col items-center justify-between p-3 sm:p-6">
+<body>
 
-    <!-- Krintančių snaigių fonas -->
-    <canvas id="snow-canvas"></canvas>
+    <!-- CSS krintančios snaigės -->
+    <div class="snow-container" id="snow-container" aria-hidden="true"></div>
 
-    <!-- Viršutinė juosta (Taškai, garsas, grįžimas) -->
-    <header class="relative z-10 w-full max-w-4xl flex items-center justify-between gap-2 mb-4 px-3 py-2 rounded-2xl folk-card">
-        <button id="home-btn" onclick="confirmGoHome()" class="flex items-center gap-2 text-amber-300 hover:text-amber-200 font-bold text-sm sm:text-base px-3 py-1.5 rounded-xl hover:bg-white/10 transition">
+    <!-- Viršutinė valdymo juosta -->
+    <header class="top-bar">
+        <button type="button" class="top-btn" id="btn-home">
             <span>🏠</span>
-            <span class="hidden sm:inline">Pradžia</span>
+            <span>Pradžia</span>
         </button>
 
-        <div class="flex items-center gap-3 sm:gap-5">
-            <div id="stage-badge" class="hidden text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-emerald-900/80 border border-emerald-500/40 text-emerald-200">
-                I etapas
-            </div>
-            <div class="flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/40 px-3.5 py-1 rounded-full">
-                <span class="text-lg">⭐</span>
-                <span id="score-display" class="font-extrabold text-amber-300 text-base sm:text-lg">0</span>
+        <div class="status-group">
+            <span class="stage-pill hidden" id="stage-indicator">I etapas</span>
+            <div class="score-pill" id="score-pill">
+                <span>⭐</span>
+                <span id="score-value">0</span>
+                <span>tšk.</span>
             </div>
         </div>
 
-        <button id="sound-toggle" onclick="toggleSound()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 transition" title="Įjungti / išjungti garsą">
-            <span id="sound-icon" class="text-lg">🔊</span>
+        <button type="button" class="top-btn" id="btn-sound" title="Įjungti arba išjungti garsą">
+            <span id="sound-icon">🔊</span>
         </button>
     </header>
 
-    <!-- Pagrindinis žaidimo konteineris -->
-    <main id="app-container" class="relative z-10 w-full max-w-3xl my-auto">
+    <!-- Pagrindinis žaidimo langas -->
+    <main class="main-wrapper">
 
-        <!-- 1. PRADŽIOS EKRANAS -->
-        <section id="screen-start" class="folk-card rounded-3xl p-6 sm:p-10 text-center pop-in">
-            <!-- Dekoratyvinis Šiaudinis Sodas (SVG) -->
-            <div class="flex justify-center mb-4">
-                <svg class="w-24 h-24 sm:w-28 sm:h-28 sodas-anim candle-glow" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <line x1="60" y1="4" x2="60" y2="22" stroke="#f6c945" stroke-width="2"/>
-                    <polygon points="60,22 92,55 60,88 28,55" stroke="#f6c945" stroke-width="2.5" fill="rgba(246,201,69,0.08)"/>
-                    <polygon points="60,34 80,55 60,76 40,55" stroke="#fde68a" stroke-width="1.8" fill="rgba(246,201,69,0.12)"/>
-                    <line x1="60" y1="22" x2="60" y2="88" stroke="#f6c945" stroke-width="1.5"/>
-                    <line x1="28" y1="55" x2="92" y2="55" stroke="#f6c945" stroke-width="1.5"/>
-                    <!-- Maži kabantys reketukai -->
-                    <polygon points="28,55 34,64 28,73 22,64" stroke="#f6c945" stroke-width="1.5" fill="rgba(246,201,69,0.2)"/>
-                    <polygon points="92,55 98,64 92,73 86,64" stroke="#f6c945" stroke-width="1.5" fill="rgba(246,201,69,0.2)"/>
-                    <polygon points="60,88 67,99 60,110 53,99" stroke="#f6c945" stroke-width="1.8" fill="rgba(246,201,69,0.25)"/>
-                    <circle cx="60" cy="55" r="4" fill="#fffbeb"/>
-                </svg>
+        <!-- =========================================================
+             PRADŽIOS EKRANAS
+             ========================================================= -->
+        <section class="screen-card" id="screen-start">
+            <div class="start-header">
+                <!-- Šiaudinė žvaigždė / sodas -->
+                <div style="margin-bottom: 10px;">
+                    <svg width="76" height="76" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin: 0 auto; display: block;">
+                        <line x1="50" y1="4" x2="50" y2="18" stroke="#C59B27" stroke-width="2.5"/>
+                        <polygon points="50,18 82,50 50,82 18,50" stroke="#C59B27" stroke-width="3" fill="rgba(197,155,39,0.12)"/>
+                        <polygon points="50,30 70,50 50,70 30,50" stroke="#A62C2B" stroke-width="2" fill="rgba(197,155,39,0.18)"/>
+                        <line x1="50" y1="18" x2="50" y2="82" stroke="#C59B27" stroke-width="1.8"/>
+                        <line x1="18" y1="50" x2="82" y2="50" stroke="#C59B27" stroke-width="1.8"/>
+                        <polygon points="50,82 56,91 50,98 44,91" stroke="#C59B27" stroke-width="2" fill="#E8C766"/>
+                        <circle cx="50" cy="50" r="4.5" fill="#A62C2B"/>
+                    </svg>
+                </div>
+
+                <div class="subtitle-tag">✨ Šventinė pamokos kelionė (5–6 kl.) ✨</div>
+                <h1 class="main-title">
+                    Kūčių ir Kalėdų Nuotykis:<br>
+                    <span>12 Stebuklų Kelionė</span>
+                </h1>
+                <p class="intro-text">
+                    Kviečiame į šventinę kelionę po lietuviškas Kūčių bei Kalėdų tradicijas ir kalėdinius papročius Airijoje! Paruošk pasninko Kūčių stalą, atsakyk į viktorinos klausimus, atrakink slaptus žodžius ir išsitrauk savo Kūčių šiaudą.
+                </p>
             </div>
 
-            <p class="text-amber-300 font-bold tracking-wider uppercase text-xs sm:text-sm mb-2">
-                ✨ Šventinė pamokos kelionė ✨
-            </p>
-            <h1 class="font-festive text-2xl sm:text-4xl text-amber-100 leading-tight mb-3">
-                Kūčių ir Kalėdų Nuotykis:<br>
-                <span class="text-amber-400">12 Stebuklų Kelionė</span>
-            </h1>
-            <p class="text-slate-200 text-sm sm:text-base max-w-xl mx-auto mb-6 leading-relaxed">
-                Leiskis į jaukią žiemos kelionę po senolių išmintį! Paruošk tradicinį Kūčių stalą, įmink žiemos saulėgrįžos mįsles, atrakink paslėptus šventinius žodžius ir išsitrauk savo Kūčių burtą.
-            </p>
-
-            <!-- Mokinio vardo įvedimas -->
-            <div class="max-w-sm mx-auto mb-7">
-                <label for="player-name" class="block text-left text-xs font-bold uppercase tracking-wider text-amber-200 mb-1.5">
-                    Tavo vardas (diplomui):
-                </label>
-                <input type="text" id="player-name" maxlength="24" placeholder="Pvz., Gabija arba Matas..." 
-                    class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border-2 border-amber-400/40 text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 transition text-base">
+            <!-- Vardo įvedimas -->
+            <div class="name-box">
+                <label for="input-player-name">Įrašyk savo vardą (vardiniam diplomui):</label>
+                <input type="text" id="input-player-name" class="name-input" maxlength="28" placeholder="Pvz., Emilija arba Lukas...">
             </div>
 
             <!-- Pagrindinis pradžios mygtukas -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
-                <button onclick="startFullAdventure()" class="btn-gold w-full sm:w-auto px-8 py-4 rounded-2xl font-extrabold text-lg flex items-center justify-center gap-2">
+            <div class="start-actions">
+                <button type="button" class="btn-primary" id="btn-start-full">
                     <span>🎄</span>
-                    <span>Pradėti visą nuotykį</span>
+                    <span>Pradėti visą kelionę (I → II → III etapas)</span>
                 </button>
             </div>
 
-            <!-- Greitas etapo pasirinkimas -->
-            <div class="pt-5 border-t border-white/10">
-                <p class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">
-                    Arba pasirink konkretų etapą:
-                </p>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    <button onclick="startSingleStage(1)" class="p-3 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/90 border border-emerald-500/30 text-left transition flex items-center gap-3">
-                        <span class="text-2xl">🍽️</span>
+            <!-- Tiesioginis etapų pasirinkimas -->
+            <div class="stage-select-box">
+                <div class="stage-select-label">Arba pasirink konkretų etapą tiesiogiai:</div>
+                <div class="stage-grid">
+                    <button type="button" class="stage-mini-btn" id="btn-start-s1">
+                        <span class="stage-mini-icon">🍽️</span>
                         <div>
-                            <div class="font-bold text-amber-200 text-sm">I etapas</div>
-                            <div class="text-xs text-slate-300">Kūčių stalas</div>
+                            <div class="stage-mini-title">I etapas</div>
+                            <div class="stage-mini-desc">Kūčių stalo paslaptys</div>
                         </div>
                     </button>
-                    <button onclick="startSingleStage(2)" class="p-3 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/90 border border-emerald-500/30 text-left transition flex items-center gap-3">
-                        <span class="text-2xl">🕯️</span>
+                    <button type="button" class="stage-mini-btn" id="btn-start-s2">
+                        <span class="stage-mini-icon">🕯️</span>
                         <div>
-                            <div class="font-bold text-amber-200 text-sm">II etapas</div>
-                            <div class="text-xs text-slate-300">Senolių burtai</div>
+                            <div class="stage-mini-title">II etapas</div>
+                            <div class="stage-mini-desc">Žinių viktorina (10 kl.)</div>
                         </div>
                     </button>
-                    <button onclick="startSingleStage(3)" class="p-3 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/90 border border-emerald-500/30 text-left transition flex items-center gap-3">
-                        <span class="text-2xl">🔤</span>
+                    <button type="button" class="stage-mini-btn" id="btn-start-s3">
+                        <span class="stage-mini-icon">🔤</span>
                         <div>
-                            <div class="font-bold text-amber-200 text-sm">III etapas</div>
-                            <div class="text-xs text-slate-300">Slaptas žodis</div>
+                            <div class="stage-mini-title">III etapas</div>
+                            <div class="stage-mini-desc">Slaptas Kalėdų žodis</div>
                         </div>
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- 2. I ETAPAS: KŪČIŲ STALO PASLAPTYS -->
-        <section id="screen-stage1" class="hidden folk-card rounded-3xl p-5 sm:p-8 pop-in">
-            <div class="flex items-center justify-between mb-4">
+        <!-- =========================================================
+             I ETAPAS: KŪČIŲ STALO PASLAPTYS
+             ========================================================= -->
+        <section class="screen-card hidden" id="screen-stage1">
+            <div class="stage-top">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-amber-400">I etapas iš III</span>
-                    <h2 class="font-festive text-xl sm:text-2xl text-white">Kūčių stalo paslaptys</h2>
+                    <div class="stage-kicker">I etapas iš III</div>
+                    <h2 class="stage-heading">Kūčių stalo paslaptys</h2>
                 </div>
-                <div class="text-sm font-bold text-slate-300 bg-white/10 px-3 py-1 rounded-full">
-                    <span id="s1-progress">1</span> / <span id="s1-total">12</span>
-                </div>
+                <div class="progress-badge" id="s1-counter">1 / 10</div>
             </div>
 
-            <p class="text-sm text-slate-200 mb-5">
-                Ant tradicinio Kūčių stalo dedami tik pasninko valgiai (be mėsos, pieno produktų ir kiaušinių). Nuspręsk, ar šis patiekalas tinka Kūčių vakarienei!
+            <p class="stage-instruction">
+                Ant tradicinio Kūčių stalo dedami tik pasninko valgiai (be mėsos, pieno produktų ir kiaušinių). Nuspręsk, kurį patiekalą dedame ant Kūčių stalo, o kurį paliekame Kalėdoms!
             </p>
 
             <!-- Patiekalo kortelė -->
-            <div id="s1-card" class="bg-slate-900/75 border-2 border-amber-400/30 rounded-2xl p-6 text-center mb-5 transition-all">
-                <div id="s1-emoji" class="text-6xl sm:text-7xl mb-3 drop-shadow-md flex justify-center items-center min-h-[84px]">🥟</div>
-                <h3 id="s1-item-name" class="text-xl sm:text-2xl font-extrabold text-amber-200 mb-1">Kūčiukai</h3>
-                <p id="s1-item-hint" class="text-xs sm:text-sm text-slate-300">Maži traškūs mielinės tešlos kepinėliai su aguonomis</p>
+            <div class="dish-card" id="s1-card">
+                <div class="svg-stage-box" id="s1-svg"></div>
+                <h3 class="dish-title" id="s1-name">Patiekalas</h3>
+                <p class="dish-subtitle" id="s1-desc">Aprašymas</p>
             </div>
 
-            <!-- Atsakymo mygtukai -->
-            <div id="s1-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-                <button onclick="answerStage1(true)" class="p-4 rounded-2xl bg-emerald-700/80 hover:bg-emerald-600 border-2 border-emerald-400/50 font-extrabold text-white text-base sm:text-lg flex items-center justify-center gap-2 transition active:scale-95">
+            <!-- Pasirinkimo mygtukai -->
+            <div class="choice-row" id="s1-choices">
+                <button type="button" class="btn-green" id="btn-s1-yes">
                     <span>✅</span>
-                    <span>Ant Kūčių stalo</span>
+                    <span>Dedame ant Kūčių stalo (pasninko valgis)</span>
                 </button>
-                <button onclick="answerStage1(false)" class="p-4 rounded-2xl bg-rose-800/80 hover:bg-rose-700 border-2 border-rose-400/50 font-extrabold text-white text-base sm:text-lg flex items-center justify-center gap-2 transition active:scale-95">
-                    <span>❌</span>
-                    <span>Ne ant Kūčių stalo</span>
+                <button type="button" class="btn-primary" id="btn-s1-no">
+                    <span>🎄</span>
+                    <span>Paliekame Kalėdoms</span>
                 </button>
             </div>
 
-            <!-- Paaiškinimo juosta po atsakymo -->
-            <div id="s1-feedback" class="hidden rounded-2xl p-4 mb-4 border pop-in">
-                <div class="flex items-start gap-3">
-                    <span id="s1-fb-icon" class="text-2xl">✨</span>
-                    <div class="flex-1">
-                        <div id="s1-fb-title" class="font-extrabold text-base mb-1">Teisingai!</div>
-                        <p id="s1-fb-text" class="text-sm text-slate-100 leading-relaxed"></p>
-                    </div>
-                </div>
-                <div class="mt-4 text-right">
-                    <button onclick="nextStage1Item()" class="btn-gold px-6 py-2.5 rounded-xl font-bold text-sm">
-                        Toliau ➜
-                    </button>
+            <!-- Paaiškinimas po atsakymo -->
+            <div class="feedback-box hidden" id="s1-feedback">
+                <div class="fb-header" id="s1-fb-title">Puiku!</div>
+                <p class="fb-body" id="s1-fb-text"></p>
+                <div class="fb-footer">
+                    <button type="button" class="btn-gold" id="btn-s1-next">Kitas patiekalas ➜</button>
                 </div>
             </div>
         </section>
 
-        <!-- 3. II ETAPAS: SENOLIŲ BURTAI IR TRADICIJOS -->
-        <section id="screen-stage2" class="hidden folk-card rounded-3xl p-5 sm:p-8 pop-in">
-            <div class="flex items-center justify-between mb-4">
+        <!-- =========================================================
+             II ETAPAS: ŽINIŲ IR TRADICIJŲ VIKTORINA
+             ========================================================= -->
+        <section class="screen-card hidden" id="screen-stage2">
+            <div class="stage-top">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-amber-400">II etapas iš III</span>
-                    <h2 class="font-festive text-xl sm:text-2xl text-white">Senolių burtai ir tradicijos</h2>
+                    <div class="stage-kicker">II etapas iš III</div>
+                    <h2 class="stage-heading">Žinių ir tradicijų viktorina</h2>
                 </div>
-                <div class="text-sm font-bold text-slate-300 bg-white/10 px-3 py-1 rounded-full">
-                    <span id="s2-progress">1</span> / <span id="s2-total">6</span>
-                </div>
+                <div class="progress-badge" id="s2-counter">1 / 10</div>
             </div>
 
-            <!-- Klausimo kortelė -->
-            <div class="bg-slate-900/75 border border-amber-400/30 rounded-2xl p-5 sm:p-6 mb-5">
-                <div class="flex items-center gap-3 mb-3">
-                    <span id="s2-emoji" class="text-4xl">🌾</span>
-                    <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Senolių mįslė</span>
+            <div class="quiz-question-box">
+                <div class="quiz-q-tag">
+                    <span id="s2-emoji">🕯️</span>
+                    <span>Pamokos klausimas</span>
                 </div>
-                <h3 id="s2-question" class="text-lg sm:text-xl font-bold text-white leading-snug">
-                    Klausimas kraunasi...
-                </h3>
+                <div class="quiz-q-text" id="s2-question">Klausimas...</div>
             </div>
 
-            <!-- Atsakymų variantai -->
-            <div id="s2-options" class="grid grid-cols-1 gap-3 mb-4">
-                <!-- Sugeneruojama per JS -->
-            </div>
+            <div class="quiz-options" id="s2-options"></div>
 
-            <!-- Paaiškinimas -->
-            <div id="s2-feedback" class="hidden rounded-2xl p-4 border pop-in">
-                <div class="flex items-start gap-3">
-                    <span id="s2-fb-icon" class="text-2xl">💡</span>
-                    <div class="flex-1">
-                        <div id="s2-fb-title" class="font-extrabold text-base mb-1">Puiku!</div>
-                        <p id="s2-fb-text" class="text-sm text-slate-100 leading-relaxed"></p>
-                    </div>
-                </div>
-                <div class="mt-4 text-right">
-                    <button onclick="nextStage2Question()" class="btn-gold px-6 py-2.5 rounded-xl font-bold text-sm">
-                        Kitas klausimas ➜
-                    </button>
+            <div class="feedback-box hidden" id="s2-feedback">
+                <div class="fb-header" id="s2-fb-title">Teisingai!</div>
+                <p class="fb-body" id="s2-fb-text"></p>
+                <div class="fb-footer">
+                    <button type="button" class="btn-gold" id="btn-s2-next">Kitas klausimas ➜</button>
                 </div>
             </div>
         </section>
 
-        <!-- 4. III ETAPAS: SLAPTAS KALĖDŲ ŽODIS -->
-        <section id="screen-stage3" class="hidden folk-card rounded-3xl p-5 sm:p-8 pop-in">
-            <div class="flex items-center justify-between mb-4">
+        <!-- =========================================================
+             III ETAPAS: SLAPTAS KALĖDŲ ŽODIS
+             ========================================================= -->
+        <section class="screen-card hidden" id="screen-stage3">
+            <div class="stage-top">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-amber-400">III etapas iš III</span>
-                    <h2 class="font-festive text-xl sm:text-2xl text-white">Slaptas Kalėdų žodis</h2>
+                    <div class="stage-kicker">III etapas iš III</div>
+                    <h2 class="stage-heading">Slaptas Kalėdų žodis</h2>
                 </div>
-                <div class="text-sm font-bold text-slate-300 bg-white/10 px-3 py-1 rounded-full">
-                    Žodis <span id="s3-progress">1</span> / <span id="s3-total">4</span>
-                </div>
+                <div class="progress-badge" id="s3-counter">Žodis 1 / 5</div>
             </div>
 
-            <!-- Užuomina -->
-            <div class="bg-slate-900/75 border border-amber-400/30 rounded-2xl p-5 text-center mb-5">
-                <div id="s3-emoji" class="text-4xl mb-2 flex justify-center items-center min-h-[56px]">✨</div>
-                <p class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Užuomina:</p>
-                <p id="s3-clue" class="text-base sm:text-lg font-bold text-white">
-                    Užuomina kraunasi...
-                </p>
+            <div class="word-clue-box">
+                <div class="word-svg-wrap" id="s3-svg"></div>
+                <div class="word-clue-label">Užuomina iš pamokos:</div>
+                <div class="word-clue-text" id="s3-clue">Užuomina...</div>
             </div>
 
-            <!-- Sudėliojamo žodžio langeliai -->
-            <div id="s3-slots" class="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-6 min-h-[52px]">
-                <!-- Sugeneruojama per JS -->
-            </div>
+            <!-- Sudėliojami raidžių langeliai -->
+            <div class="slots-container" id="s3-slots"></div>
 
-            <!-- Išmaišytos raidės -->
-            <div id="s3-letters" class="flex flex-wrap justify-center gap-2 mb-6">
-                <!-- Sugeneruojama per JS -->
-            </div>
+            <!-- Sumaišytos raidžių kortelės -->
+            <div class="letters-pool" id="s3-pool"></div>
 
             <!-- Pagalbiniai mygtukai -->
-            <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
-                <button id="s3-clear-btn" onclick="clearWordSlots()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-bold text-sm transition">
-                    ↺ Išvalyti
-                </button>
-                <button id="s3-hint-btn" onclick="useWordHint()" class="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-bold text-sm transition">
-                    💡 Atverti raidę (-5 tšk.)
-                </button>
+            <div class="word-tools">
+                <button type="button" class="btn-outline" id="btn-s3-clear">↺ Išvalyti</button>
+                <button type="button" class="btn-gold" id="btn-s3-hint">💡 Užuomina (atidengti 1 raidę)</button>
             </div>
 
-            <!-- Žodžio atspėjimo pranešimas -->
-            <div id="s3-feedback" class="hidden rounded-2xl p-4 border border-emerald-400/40 bg-emerald-950/80 pop-in">
-                <div class="flex items-start gap-3">
-                    <span class="text-2xl">🎉</span>
-                    <div class="flex-1">
-                        <div class="font-extrabold text-emerald-300 text-base mb-1">Žodis atrakintas!</div>
-                        <p id="s3-fb-text" class="text-sm text-slate-100 leading-relaxed"></p>
-                    </div>
-                </div>
-                <div class="mt-4 text-right">
-                    <button onclick="nextStage3Word()" class="btn-gold px-6 py-2.5 rounded-xl font-bold text-sm">
-                        Tęsti kelionę ➜
-                    </button>
+            <div class="feedback-box ok hidden" id="s3-feedback">
+                <div class="fb-header">🎉 Žodis sėkmingai sudėliotas!</div>
+                <p class="fb-body" id="s3-fb-text"></p>
+                <div class="fb-footer">
+                    <button type="button" class="btn-gold" id="btn-s3-next">Toliau ➜</button>
                 </div>
             </div>
         </section>
 
-        <!-- 5. PABAIGOS EKRANAS, KŪČIŲ BURTAS IR DIPLOMAS -->
-        <section id="screen-finale" class="hidden folk-card rounded-3xl p-6 sm:p-9 text-center pop-in">
-            <div class="inline-block px-4 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold uppercase tracking-wider mb-3">
-                🏆 Kelionė sėkmingai baigta!
+        <!-- =========================================================
+             FINALO EKRANAS: ŠIAUDO TRAUKIMAS IR VARDINIS DIPLOMAS
+             ========================================================= -->
+        <section class="screen-card hidden finale-wrap" id="screen-finale">
+            <!-- Interaktyvus Kūčių šiaudo traukimas -->
+            <div class="straw-box">
+                <h3>🌾 Ištrauk savo Kūčių šiaudą!</h3>
+                <p>Po balta Kūčių staltiese senoliai dėdavo šieno. Paspausk vieną iš 4 išlindusių šiaudų galiukų ir sužinok šventinį palinkėjimą ateinantiems metams:</p>
+
+                <div class="tablecloth-stage">
+                    <div class="straws-row" id="straws-row">
+                        <button type="button" class="straw-btn" data-straw="0">
+                            <div class="straw-stalk" style="height: 54px;"></div>
+                            <span class="straw-label">I šiaudas</span>
+                        </button>
+                        <button type="button" class="straw-btn" data-straw="1">
+                            <div class="straw-stalk" style="height: 64px;"></div>
+                            <span class="straw-label">II šiaudas</span>
+                        </button>
+                        <button type="button" class="straw-btn" data-straw="2">
+                            <div class="straw-stalk" style="height: 48px;"></div>
+                            <span class="straw-label">III šiaudas</span>
+                        </button>
+                        <button type="button" class="straw-btn" data-straw="3">
+                            <div class="straw-stalk" style="height: 60px;"></div>
+                            <span class="straw-label">IV šiaudas</span>
+                        </button>
+                    </div>
+                    <div class="white-cloth">❄️ Balta Kūčių staltiesė ❄️</div>
+                </div>
+
+                <div class="straw-wish-card hidden" id="straw-wish-card">
+                    <div class="straw-wish-title" id="straw-wish-title"></div>
+                    <div class="straw-wish-text" id="straw-wish-text"></div>
+                </div>
             </div>
 
-            <h2 class="font-festive text-2xl sm:text-3xl text-white mb-2">
-                Sveikiname, <span id="final-player-name" class="text-amber-300">Keliautojau</span>!
-            </h2>
-
-            <!-- Titulas ir taškai -->
-            <div class="bg-slate-900/80 border-2 border-amber-400/40 rounded-2xl p-5 max-w-md mx-auto mb-6">
-                <div id="final-badge-icon" class="text-5xl mb-2">🌟</div>
-                <div id="final-rank-title" class="font-festive text-lg sm:text-xl text-amber-300 mb-1">
-                    Kūčių tradicijų žinovas
+            <!-- Vardinis diplomas -->
+            <div class="diploma-card">
+                <div class="diploma-decor">
+                    <!-- Eglutė SVG -->
+                    <svg width="46" height="54" viewBox="0 0 60 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="30,4 33,12 41,12 35,17 37,25 30,20 23,25 25,17 19,12 27,12" fill="#C59B27"/>
+                        <polygon points="30,18 48,38 12,38" fill="#1d4a35"/>
+                        <polygon points="30,30 52,54 8,54" fill="#143626"/>
+                        <rect x="25" y="54" width="10" height="10" rx="2" fill="#6b4423"/>
+                        <circle cx="26" cy="33" r="2.5" fill="#A62C2B"/>
+                        <circle cx="35" cy="44" r="2.5" fill="#E8C766"/>
+                        <circle cx="22" cy="48" r="2.5" fill="#A62C2B"/>
+                    </svg>
+                    <!-- Šiaudinė žvaigždė SVG -->
+                    <svg width="56" height="56" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="50,8 88,50 50,92 12,50" stroke="#C59B27" stroke-width="3.5" fill="rgba(197,155,39,0.14)"/>
+                        <polygon points="50,22 76,50 50,78 24,50" stroke="#A62C2B" stroke-width="2" fill="rgba(232,199,102,0.2)"/>
+                        <line x1="50" y1="8" x2="50" y2="92" stroke="#C59B27" stroke-width="2"/>
+                        <line x1="12" y1="50" x2="88" y2="50" stroke="#C59B27" stroke-width="2"/>
+                        <circle cx="50" cy="50" r="5" fill="#A62C2B"/>
+                    </svg>
+                    <!-- Eglutė SVG -->
+                    <svg width="46" height="54" viewBox="0 0 60 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="30,4 33,12 41,12 35,17 37,25 30,20 23,25 25,17 19,12 27,12" fill="#C59B27"/>
+                        <polygon points="30,18 48,38 12,38" fill="#1d4a35"/>
+                        <polygon points="30,30 52,54 8,54" fill="#143626"/>
+                        <rect x="25" y="54" width="10" height="10" rx="2" fill="#6b4423"/>
+                        <circle cx="34" cy="33" r="2.5" fill="#E8C766"/>
+                        <circle cx="24" cy="44" r="2.5" fill="#A62C2B"/>
+                        <circle cx="38" cy="48" r="2.5" fill="#E8C766"/>
+                    </svg>
                 </div>
-                <p class="text-sm text-slate-300 mb-3">Surinkti šventiniai taškai:</p>
-                <div class="text-3xl sm:text-4xl font-extrabold text-white">
-                    <span id="final-score" class="text-amber-400">0</span> <span class="text-lg text-slate-400">tšk.</span>
-                </div>
-            </div>
 
-            <!-- INTERAKTYVUS KŪČIŲ ŠIAUDO BURTAS -->
-            <div class="bg-gradient-to-b from-emerald-950/90 to-slate-900/90 border-2 border-amber-300/40 rounded-2xl p-5 sm:p-6 mb-6 relative overflow-hidden">
-                <h3 class="font-festive text-lg sm:text-xl text-amber-200 mb-2">
-                    🌾 Ištrauk savo Kūčių šiaudą!
-                </h3>
-                <p class="text-xs sm:text-sm text-slate-300 mb-4 max-w-md mx-auto">
-                    Senovėje po balta staltiese dėdavo šieno. Paliesk staltiesę ir ištrauk vieną šiaudą – sužinok, kas tavęs laukia ateinančiais metais!
+                <div class="diploma-kicker">Šventinis apdovanojimas</div>
+                <h2 class="diploma-title">Vardinis Diplomas</h2>
+                <div class="diploma-name" id="final-name">Mokinys</div>
+                <p class="diploma-text" id="final-rank-desc">
+                    Sėkmingai įveikė „Kūčių ir Kalėdų Nuotykį: 12 Stebuklų Kelionę“ ir puikiai išmano Lietuvos bei Airijos žiemos švenčių tradicijas!
                 </p>
-
-                <!-- Staltiesė ir išlendantys šiaudų galiukai -->
-                <div id="straw-game-area" class="relative max-w-sm mx-auto pt-4 pb-2">
-                    <div id="straw-choices" class="flex justify-center gap-5 sm:gap-7 mb-2">
-                        <button onclick="pullStraw(0)" class="group flex flex-col items-center focus:outline-none">
-                            <div class="w-3 h-14 bg-gradient-to-t from-amber-600 to-yellow-300 rounded-t-full group-hover:-translate-y-3 transition-transform shadow-lg"></div>
-                            <span class="text-[10px] text-amber-200/70 mt-1">1 šiaudas</span>
-                        </button>
-                        <button onclick="pullStraw(1)" class="group flex flex-col items-center focus:outline-none">
-                            <div class="w-3 h-16 bg-gradient-to-t from-amber-600 to-yellow-200 rounded-t-full group-hover:-translate-y-3 transition-transform shadow-lg"></div>
-                            <span class="text-[10px] text-amber-200/70 mt-1">2 šiaudas</span>
-                        </button>
-                        <button onclick="pullStraw(2)" class="group flex flex-col items-center focus:outline-none">
-                            <div class="w-3 h-12 bg-gradient-to-t from-amber-600 to-yellow-300 rounded-t-full group-hover:-translate-y-3 transition-transform shadow-lg"></div>
-                            <span class="text-[10px] text-amber-200/70 mt-1">3 šiaudas</span>
-                        </button>
-                        <button onclick="pullStraw(3)" class="group flex flex-col items-center focus:outline-none">
-                            <div class="w-3 h-15 bg-gradient-to-t from-amber-600 to-yellow-200 rounded-t-full group-hover:-translate-y-3 transition-transform shadow-lg"></div>
-                            <span class="text-[10px] text-amber-200/70 mt-1">4 šiaudas</span>
-                        </button>
-                    </div>
-                    <!-- Balta tradicinė staltiesė -->
-                    <div class="bg-slate-100 text-slate-800 rounded-xl py-3 px-4 shadow-md border-b-4 border-red-700 font-bold text-xs tracking-widest uppercase">
-                        ❄️ Balta Kūčių staltiesė ❄️
-                    </div>
-                </div>
-
-                <!-- Ištraukto šiaudo rezultatas -->
-                <div id="straw-result" class="hidden mt-4 p-4 rounded-xl bg-amber-400/15 border border-amber-300/40 pop-in">
-                    <div id="straw-visual" class="text-3xl mb-1">🌾✨</div>
-                    <div id="straw-title" class="font-extrabold text-amber-300 text-base mb-1">Ilgas ir tiesus šiaudas!</div>
-                    <p id="straw-prediction" class="text-sm text-white leading-relaxed"></p>
+                <div class="diploma-score-box">
+                    ⭐ Surinkta: <span id="final-score">0</span> tšk.
                 </div>
             </div>
 
-            <!-- Veiksmų mygtukai -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <button onclick="copyResultText()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-600 border border-emerald-400/40 font-bold text-white flex items-center justify-center gap-2 transition">
+            <!-- Finalo veiksmai -->
+            <div class="finale-buttons">
+                <button type="button" class="btn-green" id="btn-copy-result">
                     <span>📋</span>
-                    <span id="copy-btn-text">Nukopijuoti rezultatą mokytojai</span>
+                    <span id="copy-label">Nukopijuoti rezultatą mokytojai</span>
                 </button>
-                <button onclick="resetToHome()" class="btn-gold w-full sm:w-auto px-6 py-3.5 rounded-2xl font-extrabold flex items-center justify-center gap-2">
+                <button type="button" class="btn-primary" id="btn-restart">
                     <span>🔄</span>
-                    <span>Žaisti dar kartą</span>
+                    <span>Žaisti iš naujo</span>
                 </button>
             </div>
         </section>
 
     </main>
 
-    <!-- Jaukus pranešimų langas (vietoje alert/confirm) -->
-    <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="folk-card rounded-2xl p-6 max-w-sm w-full text-center pop-in">
-            <div class="text-4xl mb-2">🕯️</div>
-            <h3 id="modal-title" class="font-bold text-lg text-amber-200 mb-2">Grįžti į pradžią?</h3>
-            <p id="modal-desc" class="text-sm text-slate-300 mb-5">Dabartinio etapo progresas bus prarastas.</p>
-            <div class="flex justify-center gap-3">
-                <button onclick="closeModal()" class="px-5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold">
-                    Tęsti žaidimą
-                </button>
-                <button id="modal-confirm-btn" onclick="resetToHome()" class="btn-gold px-5 py-2 rounded-xl text-sm font-bold">
-                    Taip, grįžti
-                </button>
+    <!-- Patvirtinimo langas grįžtant į pradžią -->
+    <div class="modal-backdrop hidden" id="confirm-modal">
+        <div class="modal-box">
+            <div style="font-size: 2.2rem; margin-bottom: 6px;">🕯️</div>
+            <h3>Grįžti į pradžią?</h3>
+            <p>Dabartinio žaidimo pažanga bus atstatyta iš naujo.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-outline" id="btn-modal-cancel">Tęsti žaidimą</button>
+                <button type="button" class="btn-primary" id="btn-modal-confirm" style="padding: 10px 18px; font-size: 0.95rem;">Taip, grįžti</button>
             </div>
         </div>
     </div>
 
-    <footer class="relative z-10 mt-6 text-center text-xs text-slate-400">
-        Sukurta šventinei lietuvių kalbos ir kultūros pamokai ❄️
+    <footer class="footer-note">
+        Lietuvių kalbos ir kultūros pamokai • 5–6 klasėms ❄️
     </footer>
 
     <script>
+    (function() {
+        'use strict';
+
         /* =========================================================
-           1. GARSŲ SINTEZATORIUS (Web Audio API - be išorinių failų)
+           1. WEB AUDIO API ŠVENTINIAI GARSAI
            ========================================================= */
-        let soundEnabled = true;
+        let soundOn = true;
         let audioCtx = null;
 
-        function initAudio() {
+        function ensureAudio() {
             if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
             }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(function() {});
             }
         }
 
-        function toggleSound() {
-            soundEnabled = !soundEnabled;
-            document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
-            if (soundEnabled) playTone(523.25, 0.12, 'sine');
-        }
-
-        function playTone(freq, duration = 0.18, type = 'sine', delay = 0) {
-            if (!soundEnabled) return;
+        function playTone(freq, duration, type, delay) {
+            if (!soundOn) return;
             try {
-                initAudio();
+                ensureAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime + (delay || 0);
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
-                osc.type = type;
-                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                osc.type = type || 'sine';
+                osc.frequency.setValueAtTime(freq, now);
 
-                gain.gain.setValueAtTime(0.001, audioCtx.currentTime + delay);
-                gain.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + delay + 0.02);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(0.13, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
-                osc.start(audioCtx.currentTime + delay);
-                osc.stop(audioCtx.currentTime + delay + duration + 0.02);
+                osc.start(now);
+                osc.stop(now + duration + 0.03);
             } catch (e) {}
         }
 
-        function playSuccessSound() {
-            playTone(523.25, 0.14, 'triangle', 0);      // C5
-            playTone(659.25, 0.14, 'triangle', 0.09);   // E5
-            playTone(783.99, 0.25, 'triangle', 0.18);   // G5
+        function soundBellSuccess() {
+            playTone(587.33, 0.16, 'triangle', 0);     // D5
+            playTone(739.99, 0.16, 'triangle', 0.08);  // F#5
+            playTone(880.00, 0.28, 'triangle', 0.16);  // A5
         }
 
-        function playErrorSound() {
-            playTone(240, 0.18, 'sawtooth', 0);
-            playTone(195, 0.24, 'sawtooth', 0.12);
+        function soundSoftError() {
+            playTone(260, 0.18, 'sine', 0);
+            playTone(215, 0.24, 'sine', 0.11);
         }
 
-        function playClickSound() {
-            playTone(620, 0.07, 'sine', 0);
+        function soundClick() {
+            playTone(660, 0.06, 'sine', 0);
         }
 
-        function playFanfareSound() {
+        function soundFinale() {
             const notes = [523.25, 659.25, 783.99, 1046.50];
-            notes.forEach((n, i) => playTone(n, 0.22, 'triangle', i * 0.11));
+            notes.forEach(function(n, idx) {
+                playTone(n, 0.24, 'triangle', idx * 0.11);
+            });
         }
 
         /* =========================================================
-           2. EDUKACINIAI ŽAIDIMO DUOMENYS IR ILIUSTRACIJOS
+           2. DETALIOS CUSTOM SVG ILIUSTRACIJOS
            ========================================================= */
-        // Speciali SVG iliustracija tikriems lietuviškiems kūčiukams su aguonomis
-        const KUCIUKAI_SVG = `
-            <svg class="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-lg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Švelnus šventinis švytėjimas fone -->
-                <circle cx="60" cy="62" r="46" fill="rgba(246, 201, 69, 0.12)"/>
-                
-                <!-- Kūčiukų kalnelis dubenėlyje -->
-                <!-- Galinė eilė -->
-                <rect x="27" y="46" width="19" height="15" rx="7" transform="rotate(-12 27 46)" fill="#d9913b" stroke="#8c4e12" stroke-width="1.5"/>
-                <rect x="44" y="41" width="20" height="15" rx="7.5" transform="rotate(6 44 41)" fill="#e39d44" stroke="#8c4e12" stroke-width="1.5"/>
-                <rect x="63" y="42" width="19" height="15" rx="7" transform="rotate(-8 63 42)" fill="#d68c36" stroke="#8c4e12" stroke-width="1.5"/>
-                <rect x="78" y="48" width="18" height="14" rx="7" transform="rotate(14 78 48)" fill="#c97e2a" stroke="#8c4e12" stroke-width="1.5"/>
-                
-                <!-- Vidurinė eilė -->
-                <rect x="22" y="56" width="20" height="15" rx="7.5" transform="rotate(8 22 56)" fill="#e5a149" stroke="#8c4e12" stroke-width="1.5"/>
-                <rect x="40" y="53" width="21" height="16" rx="8" transform="rotate(-5 40 53)" fill="#f0b056" stroke="#8c4e12" stroke-width="1.5"/>
-                <rect x="59" y="52" width="20" height="16" rx="8" transform="rotate(10 59 52)" fill="#e8a348" stroke="#8c4e12" stroke-width="1.5"/>
-                <rect x="76" y="57" width="20" height="15" rx="7.5" transform="rotate(-10 76 57)" fill="#dc9339" stroke="#8c4e12" stroke-width="1.5"/>
-                
-                <!-- Viršutiniai traškūs kūčiukai -->
-                <rect x="33" y="61" width="20" height="15" rx="7.5" transform="rotate(-14 33 61)" fill="#f4b760" stroke="#8c4e12" stroke-width="1.5"/>
-                <rect x="51" y="60" width="21" height="15" rx="7.5" transform="rotate(4 51 60)" fill="#f7be6a" stroke="#8c4e12" stroke-width="1.5"/>
-                <rect x="69" y="62" width="19" height="15" rx="7.5" transform="rotate(15 69 62)" fill="#eca74c" stroke="#8c4e12" stroke-width="1.5"/>
+        const SVGS = {
+            // 1. Kūčiukai – molinis rudas dubenėlis su baltu tautiniu raštu, pilnas apskrudusių pagalvėlės formos tešlos kūčiukų su aguonomis
+            kuciukai: `
+                <svg width="136" height="116" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="70" cy="106" rx="46" ry="7" fill="rgba(20,54,38,0.14)"/>
+                    <!-- Galinė kūčiukų eilė -->
+                    <rect x="30" y="42" width="21" height="16" rx="7.5" transform="rotate(-10 30 42)" fill="#D9943A" stroke="#7A4410" stroke-width="1.6"/>
+                    <rect x="49" y="37" width="22" height="16" rx="8" transform="rotate(5 49 37)" fill="#E39F44" stroke="#7A4410" stroke-width="1.6"/>
+                    <rect x="69" y="38" width="21" height="16" rx="7.5" transform="rotate(-7 69 38)" fill="#D48D33" stroke="#7A4410" stroke-width="1.6"/>
+                    <rect x="87" y="43" width="20" height="15" rx="7" transform="rotate(12 87 43)" fill="#C98028" stroke="#7A4410" stroke-width="1.6"/>
+                    <!-- Vidurinė kūčiukų eilė -->
+                    <rect x="24" y="53" width="22" height="17" rx="8" transform="rotate(7 24 53)" fill="#E6A349" stroke="#7A4410" stroke-width="1.6"/>
+                    <rect x="44" y="49" width="23" height="17" rx="8.5" transform="rotate(-4 44 49)" fill="#F0B156" stroke="#7A4410" stroke-width="1.6"/>
+                    <rect x="65" y="49" width="22" height="17" rx="8" transform="rotate(8 65 49)" fill="#E8A447" stroke="#7A4410" stroke-width="1.6"/>
+                    <rect x="85" y="54" width="22" height="16" rx="8" transform="rotate(-9 85 54)" fill="#DC9438" stroke="#7A4410" stroke-width="1.6"/>
+                    <!-- Viršutiniai traškūs pagalvėlės formos kūčiukai -->
+                    <rect x="36" y="59" width="22" height="16" rx="8" transform="rotate(-12 36 59)" fill="#F3B75E" stroke="#7A4410" stroke-width="1.6"/>
+                    <rect x="57" y="58" width="23" height="17" rx="8.5" transform="rotate(3 57 58)" fill="#F7BE68" stroke="#7A4410" stroke-width="1.6"/>
+                    <rect x="78" y="60" width="21" height="16" rx="8" transform="rotate(13 78 60)" fill="#ECA84B" stroke="#7A4410" stroke-width="1.6"/>
+                    <!-- Šviesūs apskrudimo akcentai -->
+                    <path d="M52 41C57 40 62 40 66 42" stroke="#FDE2AA" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M48 53C53 52 58 52 62 54" stroke="#FDE2AA" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M61 62C66 61 71 61 75 63" stroke="#FDE2AA" stroke-width="1.8" stroke-linecap="round"/>
+                    <!-- Gausios juodos aguonų sėklos -->
+                    <g fill="#1A1715">
+                        <circle cx="38" cy="48" r="1.3"/><circle cx="43" cy="46" r="1.2"/><circle cx="40" cy="51" r="1.1"/>
+                        <circle cx="56" cy="43" r="1.3"/><circle cx="62" cy="45" r="1.3"/><circle cx="58" cy="47" r="1.1"/>
+                        <circle cx="76" cy="44" r="1.3"/><circle cx="81" cy="46" r="1.2"/><circle cx="94" cy="49" r="1.2"/>
+                        <circle cx="32" cy="59" r="1.3"/><circle cx="37" cy="61" r="1.2"/><circle cx="52" cy="56" r="1.3"/>
+                        <circle cx="58" cy="58" r="1.3"/><circle cx="54" cy="60" r="1.1"/><circle cx="72" cy="55" r="1.3"/>
+                        <circle cx="78" cy="57" r="1.2"/><circle cx="92" cy="60" r="1.3"/><circle cx="45" cy="65" r="1.3"/>
+                        <circle cx="64" cy="64" r="1.3"/><circle cx="70" cy="66" r="1.3"/><circle cx="67" cy="68" r="1.1"/>
+                        <circle cx="84" cy="66" r="1.3"/><circle cx="89" cy="68" r="1.2"/><circle cx="49" cy="68" r="1.2"/>
+                    </g>
+                    <!-- Molinis rudas dubenėlis -->
+                    <path d="M18 67H122C119 91 99 105 70 105C41 105 21 91 18 67Z" fill="#7C3418" stroke="#471B09" stroke-width="2.2"/>
+                    <rect x="15" y="63" width="110" height="7" rx="3.5" fill="#964222" stroke="#471B09" stroke-width="1.8"/>
+                    <!-- Baltas tautinis raštas ant dubenėlio -->
+                    <path d="M31 80L38 74L45 80L52 74L59 80L66 74L73 80L80 74L87 80L94 74L101 80L108 74" stroke="#FAF6EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="38" cy="87" r="1.8" fill="#FAF6EE"/>
+                    <circle cx="52" cy="87" r="1.8" fill="#FAF6EE"/>
+                    <circle cx="66" cy="87" r="1.8" fill="#FAF6EE"/>
+                    <circle cx="80" cy="87" r="1.8" fill="#FAF6EE"/>
+                    <circle cx="94" cy="87" r="1.8" fill="#FAF6EE"/>
+                </svg>
+            `,
+            // 2. Kūčia (virti grūdai su aguonomis, medumi, riešutais ir razinomis)
+            kucia: `
+                <svg width="136" height="116" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="70" cy="106" rx="45" ry="7" fill="rgba(20,54,38,0.14)"/>
+                    <!-- Grūdų ir medaus kauburėlis -->
+                    <path d="M24 66C30 43 110 43 116 66H24Z" fill="#E3B96B" stroke="#8C5819" stroke-width="1.8"/>
+                    <!-- Grūdeliai, aguonos, razinos ir riešutai -->
+                    <g fill="#B87A28">
+                        <ellipse cx="46" cy="56" rx="4" ry="2.5"/><ellipse cx="62" cy="52" rx="4" ry="2.5"/>
+                        <ellipse cx="80" cy="54" rx="4" ry="2.5"/><ellipse cx="95" cy="58" rx="4" ry="2.5"/>
+                        <ellipse cx="55" cy="60" rx="4" ry="2.5"/><ellipse cx="73" cy="60" rx="4" ry="2.5"/>
+                    </g>
+                    <!-- Razinos ir riešutai -->
+                    <circle cx="52" cy="54" r="3" fill="#4A2511"/>
+                    <circle cx="71" cy="51" r="3.2" fill="#5C2E14"/>
+                    <circle cx="87" cy="57" r="3" fill="#4A2511"/>
+                    <ellipse cx="64" cy="58" rx="4.5" ry="3" fill="#9E622B"/>
+                    <!-- Aguonos -->
+                    <g fill="#1F1C1A">
+                        <circle cx="42" cy="59" r="1.2"/><circle cx="58" cy="55" r="1.2"/><circle cx="67" cy="54" r="1.2"/>
+                        <circle cx="77" cy="58" r="1.2"/><circle cx="84" cy="53" r="1.2"/><circle cx="91" cy="61" r="1.2"/>
+                    </g>
+                    <!-- Molinis dubuo -->
+                    <path d="M20 66H120C116 90 97 104 70 104C43 104 24 90 20 66Z" fill="#6E351A" stroke="#3D1A0A" stroke-width="2.2"/>
+                    <rect x="17" y="62" width="106" height="7" rx="3.5" fill="#8A4524" stroke="#3D1A0A" stroke-width="1.8"/>
+                    <line x1="26" y1="78" x2="114" y2="78" stroke="#E8C766" stroke-width="2.5" stroke-dasharray="6 5"/>
+                </svg>
+            `,
+            // 3. Aguonpienis (molinis ąsotis su baltu aguonų pienu)
+            aguonpienis: `
+                <svg width="136" height="116" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="68" cy="107" rx="36" ry="6" fill="rgba(20,54,38,0.14)"/>
+                    <!-- Ąsočio ąsa -->
+                    <path d="M88 42C108 42 110 76 86 80" stroke="#7C3418" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M88 42C108 42 110 76 86 80" stroke="#471B09" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Molinis ąsotis -->
+                    <path d="M48 26H86L82 42C94 54 96 86 82 103H52C38 86 40 54 52 42L48 26Z" fill="#8C4222" stroke="#471B09" stroke-width="2.2"/>
+                    <!-- Baltas aguonpienis viršuje -->
+                    <ellipse cx="67" cy="27" rx="18" ry="5" fill="#FAF6EE" stroke="#471B09" stroke-width="1.6"/>
+                    <circle cx="63" cy="27" r="1.2" fill="#222"/><circle cx="70" cy="26" r="1.2" fill="#222"/><circle cx="67" cy="29" r="1.1" fill="#222"/>
+                    <!-- Stiklinė šalia -->
+                    <path d="M102 68H122L119 103H105L102 68Z" fill="#FAF6EE" stroke="#7A8B82" stroke-width="1.8"/>
+                    <ellipse cx="112" cy="72" rx="9" ry="2.5" fill="#EAE4D7"/>
+                    <circle cx="110" cy="72" r="1" fill="#222"/><circle cx="114" cy="73" r="1" fill="#222"/>
+                </svg>
+            `,
+            // 4. Silkė su svogūnais
+            silke: `
+                <svg width="136" height="116" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Ovali lėkštė -->
+                    <ellipse cx="70" cy="68" rx="58" ry="30" fill="#FFFFFF" stroke="#C59B27" stroke-width="2.5"/>
+                    <ellipse cx="70" cy="68" rx="46" ry="21" fill="#F7F4EC" stroke="#E0D6C3" stroke-width="1.5"/>
+                    <!-- Silkės gabalėliai -->
+                    <rect x="36" y="58" width="16" height="20" rx="5" transform="rotate(-12 36 58)" fill="#9EB0B8" stroke="#52656E" stroke-width="1.6"/>
+                    <rect x="54" y="56" width="16" height="21" rx="5" transform="rotate(-5 54 56)" fill="#B0C0C7" stroke="#52656E" stroke-width="1.6"/>
+                    <rect x="72" y="57" width="16" height="21" rx="5" transform="rotate(6 72 57)" fill="#9EB0B8" stroke="#52656E" stroke-width="1.6"/>
+                    <rect x="90" y="60" width="15" height="19" rx="5" transform="rotate(14 90 60)" fill="#B0C0C7" stroke="#52656E" stroke-width="1.6"/>
+                    <!-- Žali svogūnų žiedai -->
+                    <circle cx="48" cy="63" r="6" stroke="#3B873E" stroke-width="2.5" fill="none"/>
+                    <circle cx="67" cy="69" r="6.5" stroke="#4CA64F" stroke-width="2.5" fill="none"/>
+                    <circle cx="85" cy="62" r="6" stroke="#3B873E" stroke-width="2.5" fill="none"/>
+                    <circle cx="96" cy="72" r="5" stroke="#4CA64F" stroke-width="2.2" fill="none"/>
+                </svg>
+            `,
+            // 5. Spanguolių kisielius
+            kisielius: `
+                <svg width="136" height="116" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="70" cy="107" rx="34" ry="6" fill="rgba(20,54,38,0.14)"/>
+                    <!-- Stiklinis ąsotėlis / taurė -->
+                    <path d="M44 32H96L90 102H50L44 32Z" fill="rgba(255,255,255,0.65)" stroke="#6C8277" stroke-width="2.2"/>
+                    <!-- Tirštas raudonas spanguolių kisielius -->
+                    <path d="M46 46H94L89 100H51L46 46Z" fill="#A62C2B"/>
+                    <ellipse cx="70" cy="46" rx="24" ry="5" fill="#C93B3A"/>
+                    <!-- Plaukiojančios spanguolės -->
+                    <circle cx="60" cy="46" r="4.5" fill="#7D1918" stroke="#F4A4A4" stroke-width="1"/>
+                    <circle cx="72" cy="47" r="4.5" fill="#8C1D1C" stroke="#F4A4A4" stroke-width="1"/>
+                    <circle cx="81" cy="45" r="4" fill="#7D1918" stroke="#F4A4A4" stroke-width="1"/>
+                </svg>
+            `,
+            // 6. Grybų patiekalas (baravykai dubenėlyje)
+            grybai: `
+                <svg width="136" height="116" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="70" cy="106" rx="44" ry="6.5" fill="rgba(20,54,38,0.14)"/>
+                    <!-- Baravykas 1 -->
+                    <rect x="44" y="48" width="12" height="22" rx="5" fill="#F2E6D0" stroke="#7A5C38" stroke-width="1.6"/>
+                    <path d="M32 50C32 34 68 34 68 50H32Z" fill="#6E3B1E" stroke="#3E1F0D" stroke-width="1.8"/>
+                    <!-- Baravykas 2 -->
+                    <rect x="78" y="46" width="13" height="24" rx="5.5" fill="#F2E6D0" stroke="#7A5C38" stroke-width="1.6"/>
+                    <path d="M64 48C64 31 105 31 105 48H64Z" fill="#7D4422" stroke="#3E1F0D" stroke-width="1.8"/>
+                    <!-- Žalumynai -->
+                    <circle cx="64" cy="63" r="4" fill="#3B7A43"/>
+                    <circle cx="74" cy="64" r="3.5" fill="#4C9655"/>
+                    <!-- Dubenėlis -->
+                    <path d="M22 66H118C114 90 96 104 70 104C44 104 26 90 22 66Z" fill="#2A6348" stroke="#143626" stroke-width="2.2"/>
+                    <rect x="19" y="62" width="102" height="7" rx="3.5" fill="#377D5C" stroke="#143626" stroke-width="1.8"/>
+                </svg>
+            `,
+            // 7. Rauginti kopūstai su morkomis
+            kopustai: `
+                <svg width="136" height="116" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="70" cy="106" rx="44" ry="6.5" fill="rgba(20,54,38,0.14)"/>
+                    <!-- Kopūstų kauburėlis -->
+                    <path d="M25 66C32 42 108 42 115 66H25Z" fill="#F3E5AB" stroke="#B89F4B" stroke-width="1.8"/>
+                    <!-- Kopūstų gijos ir morkų juostelės -->
+                    <path d="M40 58Q55 48 70 57T100 56" stroke="#D4BE6A" stroke-width="2.5" fill="none"/>
+                    <path d="M36 62Q58 53 76 61T104 60" stroke="#C7AF58" stroke-width="2.2" fill="none"/>
+                    <line x1="48" y1="53" x2="58" y2="57" stroke="#E66C1C" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="72" y1="50" x2="82" y2="55" stroke="#E66C1C" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="62" y1="59" x2="73" y2="61" stroke="#E66C1C" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Dubenėlis -->
+                    <path d="M21 66H119C115 90 96 104 70 104C44 104 25 90 21 66Z" fill="#8C4222" stroke="#471B09" stroke-width="2.2"/>
+                    <rect x="18" y="62" width="104" height="7" rx="3.5" fill="#A6522E" stroke="#471B09" stroke-width="1.8"/>
+                </svg>
+            `,
+            // 8. Kalėdaitis (baltas plotkelis su įspaustu simboliu)
+            kaledaitis: `
+                <svg width="136" height="116" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="70" cy="105" rx="44" ry="6" fill="rgba(20,54,38,0.14)"/>
+                    <!-- Baltas kalėdaitis (plotkelis) -->
+                    <rect x="26" y="24" width="88" height="72" rx="6" fill="#FFFFFF" stroke="#C59B27" stroke-width="2.5"/>
+                    <rect x="33" y="31" width="74" height="58" rx="3" stroke="#E0D3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <!-- Įspaustas šventinis kryželis ir žvaigždė -->
+                    <line x1="70" y1="40" x2="70" y2="80" stroke="#D4BE8D" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="52" y1="56" x2="88" y2="56" stroke="#D4BE8D" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="70" cy="56" r="8" stroke="#C59B27" stroke-width="1.8" fill="rgba(197,155,39,0.1)"/>
+                </svg>
+            `,
+            // 9. Kepta kalakutiena (Kalėdų patiekalas)
+            kalakutas: `
+                <svg width="136" height="116" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Lėkštė -->
+                    <ellipse cx="70" cy="84" rx="56" ry="22" fill="#FFFFFF" stroke="#C59B27" stroke-width="2.2"/>
+                    <!-- Žalumynai -->
+                    <circle cx="34" cy="82" r="7" fill="#3B873E"/>
+                    <circle cx="106" cy="82" r="7" fill="#3B873E"/>
+                    <!-- Apskrudęs kalakutas -->
+                    <ellipse cx="68" cy="66" rx="34" ry="22" fill="#B85D19" stroke="#6E3208" stroke-width="2.2"/>
+                    <ellipse cx="64" cy="60" rx="22" ry="11" fill="#D47428"/>
+                    <!-- Blauzdelė su kauliuku -->
+                    <ellipse cx="94" cy="70" rx="14" ry="8" transform="rotate(-20 94 70)" fill="#9E4B10" stroke="#6E3208" stroke-width="1.8"/>
+                    <line x1="106" y1="65" x2="117" y2="60" stroke="#FAF6EE" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="118" cy="58" r="3.5" fill="#FAF6EE"/>
+                    <circle cx="119" cy="63" r="3.5" fill="#FAF6EE"/>
+                </svg>
+            `,
+            // 10. Kiaulienos kepsnys / dešrelės (Kalėdų patiekalas)
+            kepsnys: `
+                <svg width="136" height="116" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="70" cy="82" rx="56" ry="24" fill="#FFFFFF" stroke="#C59B27" stroke-width="2.2"/>
+                    <!-- Mėsos kepsnys -->
+                    <ellipse cx="64" cy="68" rx="28" ry="16" fill="#A8432A" stroke="#5E1F10" stroke-width="2"/>
+                    <path d="M48 64L78 64M50 71L80 71" stroke="#6E2614" stroke-width="2.2" stroke-linecap="round"/>
+                    <!-- Dešrelė -->
+                    <rect x="64" y="74" width="38" height="12" rx="6" transform="rotate(-12 64 74)" fill="#C45335" stroke="#5E1F10" stroke-width="1.8"/>
+                    <!-- Rozmarino šakelė -->
+                    <line x1="36" y1="78" x2="52" y2="68" stroke="#2A6348" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+            `,
+            // Papildomi SVG III etapui (Adventas, Sodas, Saulėgrįža)
+            adventas: `
+                <svg width="110" height="95" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="60" cy="76" rx="46" ry="15" fill="#1d4a35" stroke="#143626" stroke-width="2"/>
+                    <!-- 3 violetinės ir 1 rožinė žvakė -->
+                    <rect x="28" y="42" width="10" height="28" rx="3" fill="#6B3FA0"/>
+                    <rect x="46" y="38" width="10" height="32" rx="3" fill="#6B3FA0"/>
+                    <rect x="64" y="38" width="10" height="32" rx="3" fill="#E06D9A"/>
+                    <rect x="82" y="42" width="10" height="28" rx="3" fill="#6B3FA0"/>
+                    <!-- Liepsnelės -->
+                    <circle cx="33" cy="36" r="4" fill="#F5B82E"/><circle cx="51" cy="32" r="4" fill="#F5B82E"/>
+                    <circle cx="69" cy="32" r="4" fill="#F5B82E"/><circle cx="87" cy="36" r="4" fill="#F5B82E"/>
+                </svg>
+            `,
+            sodas: `
+                <svg width="110" height="95" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="60" y1="4" x2="60" y2="16" stroke="#C59B27" stroke-width="2"/>
+                    <polygon points="60,16 94,50 60,84 26,50" stroke="#C59B27" stroke-width="3" fill="rgba(197,155,39,0.14)"/>
+                    <polygon points="60,30 80,50 60,70 40,50" stroke="#A62C2B" stroke-width="2" fill="rgba(232,199,102,0.2)"/>
+                    <line x1="60" y1="16" x2="60" y2="84" stroke="#C59B27" stroke-width="1.8"/>
+                    <line x1="26" y1="50" x2="94" y2="50" stroke="#C59B27" stroke-width="1.8"/>
+                    <polygon points="60,84 66,93 60,99 54,93" fill="#C59B27"/>
+                </svg>
+            `,
+            saulegriza: `
+                <svg width="110" height="95" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="50" r="22" fill="#E8C766" stroke="#C59B27" stroke-width="3"/>
+                    <g stroke="#C59B27" stroke-width="3" stroke-linecap="round">
+                        <line x1="60" y1="12" x2="60" y2="22"/><line x1="60" y1="78" x2="60" y2="88"/>
+                        <line x1="22" y1="50" x2="32" y2="50"/><line x1="88" y1="50" x2="98" y2="50"/>
+                        <line x1="33" y1="23" x2="40" y2="30"/><line x1="80" y1="70" x2="87" y2="77"/>
+                        <line x1="87" y1="23" x2="80" y2="30"/><line x1="40" y1="70" x2="33" y2="77"/>
+                    </g>
+                </svg>
+            `
+        };
 
-                <!-- Šviesūs apskrudimo akcentai -->
-                <path d="M47 45C51 44 56 44 59 46" stroke="#fde0a6" stroke-width="1.8" stroke-linecap="round"/>
-                <path d="M44 57C48 56 53 56 56 58" stroke="#fde0a6" stroke-width="1.8" stroke-linecap="round"/>
-                <path d="M55 64C59 63 64 63 67 65" stroke="#fde0a6" stroke-width="1.8" stroke-linecap="round"/>
-
-                <!-- Aguonų grūdeliai ant kūčiukų -->
-                <g fill="#1e1b18">
-                    <circle cx="34" cy="51" r="1.2"/><circle cx="39" cy="49" r="1.1"/><circle cx="36" cy="54" r="1"/>
-                    <circle cx="50" cy="47" r="1.2"/><circle cx="55" cy="49" r="1.2"/><circle cx="52" cy="51" r="1"/>
-                    <circle cx="69" cy="48" r="1.2"/><circle cx="74" cy="50" r="1.1"/><circle cx="84" cy="54" r="1.1"/>
-                    <circle cx="29" cy="62" r="1.2"/><circle cx="34" cy="64" r="1.1"/><circle cx="47" cy="59" r="1.2"/>
-                    <circle cx="52" cy="61" r="1.2"/><circle cx="49" cy="63" r="1"/><circle cx="65" cy="58" r="1.2"/>
-                    <circle cx="70" cy="60" r="1.1"/><circle cx="82" cy="63" r="1.2"/><circle cx="41" cy="67" r="1.2"/>
-                    <circle cx="58" cy="66" r="1.2"/><circle cx="63" cy="68" r="1.2"/><circle cx="60" cy="70" r="1"/>
-                    <circle cx="75" cy="68" r="1.2"/><circle cx="79" cy="70" r="1.1"/>
-                </g>
-
-                <!-- Tradicinis molinis dubenėlis su baltu tautiniu raštu -->
-                <path d="M16 68H104C102 89 85 101 60 101C35 101 18 89 16 68Z" fill="#7c2d12" stroke="#451a03" stroke-width="2"/>
-                <rect x="14" y="65" width="92" height="6" rx="3" fill="#9a3412" stroke="#451a03" stroke-width="1.5"/>
-                <!-- Tautinis ornamentas ant dubenėlio -->
-                <path d="M28 79L34 74L40 79L46 74L52 79L58 74L64 79L70 74L76 79L82 74L88 79" stroke="#fde68a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="34" cy="85" r="1.5" fill="#fde68a"/>
-                <circle cx="46" cy="85" r="1.5" fill="#fde68a"/>
-                <circle cx="58" cy="85" r="1.5" fill="#fde68a"/>
-                <circle cx="70" cy="85" r="1.5" fill="#fde68a"/>
-                <circle cx="82" cy="85" r="1.5" fill="#fde68a"/>
-            </svg>
-        `;
-
-        const STAGE1_ITEMS = [
+        /* =========================================================
+           3. PAMOKOS DUOMENYS (I, II, III ETAPAI IR BURTAI)
+           ========================================================= */
+        // I etapas: 10 patiekalų (8 pasninko Kūčių + 2 kalėdiniai)
+        const STAGE1_DISHES = [
             {
-                emoji: KUCIUKAI_SVG,
-                name: "Kūčiukai su aguonpieniu",
-                hint: "Maži kieti kepinėliai su aguonomis, dažnai valgomi su aguonpieniu",
-                isOnTable: true,
-                explanation: "Taip! Kūčiukai – neatsiejama Kūčių stalo dalis, o aguonpienis gaminamas iš pamirkytų, sumaltų aguonų ir vandens."
+                svg: SVGS.kuciukai,
+                name: "Kūčiukai",
+                desc: "Maži apskrudę tešlos kepinėliai, gausiai apibarstyti aguonomis",
+                isKucios: true,
+                info: "Teisingai! Kūčiukai – vienas svarbiausių pasninko valgių. Ant Kūčių stalo ruošiama 12 pasninko patiekalų, siejamų su 12 metų mėnesių arba 12 apaštalų."
             },
             {
-                emoji: "🍗",
-                name: "Kepta Kalėdų antis ar kalakutiena",
-                hint: "Mėsos kepsnys, dažnesnis per Kalėdas",
-                isOnTable: false,
-                explanation: "Teisingai! Tradiciniai Kūčių valgiai Lietuvoje – pasninko patiekalai be mėsos."
+                svg: SVGS.kucia,
+                name: "Kūčia",
+                desc: "Virti grūdai su aguonomis, medumi, riešutais ir razinomis",
+                isKucios: true,
+                info: "Puiku! Kūčia – senovinis apeiginis patiekalas iš virtų grūdų, simbolizuojantis derlingumą, gausą ir šeimos vienybę."
             },
             {
-                emoji: "🐟",
-                name: "Silkė su svogūnais ir aliejumi",
-                hint: "Sūdyta žuvis, vienas populiariausių Kūčių patiekalų",
-                isOnTable: true,
-                explanation: "Puiku! Silkė – vienas populiariausių ir ilgaamžių Kūčių stalo patiekalų, tinkamas pasninkui."
+                svg: SVGS.kalakutas,
+                name: "Kepta kalakutiena",
+                desc: "Orkaitėje keptas šventinis kalakutas su žalumynais",
+                isKucios: false,
+                info: "Teisingai! Tai Kalėdų stalo valgis (labai populiarus tiek Lietuvoje, tiek Airijoje gruodžio 25 d.). Kūčių vakarą laikomasi pasninko be mėsos."
             },
             {
-                emoji: "🍕",
-                name: "Pica su sūriu ir kumpiu",
-                hint: "Šiuolaikinis kepinys su sūriu ir mėsa",
-                isOnTable: false,
-                explanation: "Tikrai taip! Kūčių vakarą ant stalo ruošiami pasninko valgiai be mėsos ir pieno produktų."
+                svg: SVGS.aguonpienis,
+                name: "Aguonpienis",
+                desc: "Baltas gėrimas iš pamirkytų, sumaltų aguonų ir vandens",
+                isKucios: true,
+                info: "Taip! Aguonpienis gaminamas be karvės pieno (tik iš aguonų ir vandens), todėl puikiai tinka Kūčių pasninkui ir valgomas su kūčiukais."
             },
             {
-                emoji: "🫓",
-                name: "Kalėdaitis (plotkelė)",
-                hint: "Plonas paplotėlis, kuriuo šeima dalijasi Kūčių vakarą",
-                isOnTable: true,
-                explanation: "Teisingai! Dalijimasis kalėdaičiu Kūčių vakarą (gruodžio 24 d.) simbolizuoja bendrystę, ramybę ir gerus linkėjimus."
+                svg: SVGS.silke,
+                name: "Silkė su svogūnais",
+                desc: "Sūdyta žuvis, patiekiama su aliejumi ir svogūnų žiedais",
+                isKucios: true,
+                info: "Puiku! Žuvis leidžiama pasninko metu, todėl silkė – vienas populiariausių tradicinių Kūčių stalo patiekalų."
             },
             {
-                emoji: "🥣",
+                svg: SVGS.kisielius,
                 name: "Spanguolių kisielius",
-                hint: "Tirštas saldžiarūgštis gėrimas iš spanguolių, vandens ir krakmolo",
-                isOnTable: true,
-                explanation: "Taip! Spanguolių kisielius – vienas tradicinių Kūčių stalo gėrimų, kurio tirštumas priklauso nuo krakmolo kiekio."
+                desc: "Tirštas saldžiarūgštis gėrimas iš spanguolių ir krakmolo",
+                isKucios: true,
+                info: "Teisingai! Spanguolių kisielius – tradicinis Kūčių stalo gėrimas, kurio tirštumas priklauso nuo įdėto krakmolo kiekio."
             },
             {
-                emoji: "🧀",
-                name: "Varškės sūrio pyragas",
-                hint: "Saldus kepinys su varške",
-                isOnTable: false,
-                explanation: "Šaunu! Tai ne pasninko Kūčių valgis, o labiau tinka Kalėdų stalui."
+                svg: SVGS.kepsnys,
+                name: "Kiaulienos kepsnys ir dešrelės",
+                desc: "Karšti mėsos patiekalai",
+                isKucios: false,
+                info: "Šaunu! Mėsos patiekalai ant stalo keliauja tik pirmąją šv. Kalėdų dieną, pasibaigus Kūčių pasninkui."
             },
             {
-                emoji: "🌾",
-                name: "Kūčia (virtų grūdų patiekalas)",
-                hint: "Iš virtų grūdų, aguonų, medaus, riešutų ir džiovintų vaisių",
-                isOnTable: true,
-                explanation: "Teisingai! Kūčia – senovinis apeiginis patiekalas, siejamas su derlingumu, gausa, šeimos vienybe ir protėvių atminimu."
+                svg: SVGS.grybai,
+                name: "Grybų patiekalas",
+                desc: "Džiovinti arba troškinti miško baravykai",
+                isKucios: true,
+                info: "Taip! Miško gėrybės – grybai, riešutai ir džiovinti vaisiai – nuo seno puošė Kūčių stalą."
             },
             {
-                emoji: "🍎",
-                name: "Džiovinti obuoliai, riešutai ir vaisiai",
-                hint: "Rudenį išsaugotos sodo ir miško gėrybės",
-                isOnTable: true,
-                explanation: "Puikiai! Džiovinti obuoliai, riešutai ir džiovinti vaisiai simbolizuoja sveikatą, derlių ir išsaugotą gausą."
+                svg: SVGS.kopustai,
+                name: "Rauginti kopūstai su morkomis",
+                desc: "Rudenį raugintos daržovės, pagardintos aliejumi",
+                isKucios: true,
+                info: "Puiku! Rauginti kopūstai ir kitos daržovės padėdavo išsaugoti rudens derlių ir buvo svarbi pasninko stalo dalis."
             },
             {
-                emoji: "🍫",
-                name: "Pieniškas šokoladas",
-                hint: "Saldumynas su pienu",
-                isOnTable: false,
-                explanation: "Teisingai! Kūčių vakarą laikomasi pasninko tradicijų, todėl renkantis patiekalus orientuojamės į pasninko valgius."
-            },
-            {
-                emoji: "🫘",
-                name: "Pupelės, rauginti kopūstai ir burokėlių salotos",
-                hint: "Sotūs ankštinių ir raugintų bei ruoštų daržovių valgiai",
-                isOnTable: true,
-                explanation: "Taip! Pupelės, rauginti kopūstai ir burokėlių salotos padėdavo išsaugoti rudens derlių ir papildydavo pasninko stalą."
-            },
-            {
-                emoji: "🍄",
-                name: "Grybų patiekalas, pyragėliai ir bulvės su kanapine druska",
-                hint: "Džiovinti grybai, pyragėliai su grybais/kopūstais, aguonų pyragas ar bulvės su lupena",
-                isOnTable: true,
-                explanation: "Puiku! Visi šie valgiai – grybai, pyragėliai su grybais ar kopūstais, aguonų vyniotinis ir bulvės su kanapine druska – puošia Kūčių stalą."
+                svg: SVGS.kaledaitis,
+                name: "Kalėdaitis (plotkelė)",
+                desc: "Plonas baltas paplotėlis su įspaustais šventiniais simboliais",
+                isKucios: true,
+                info: "Teisingai! Juo šeima dalijasi Kūčių vakarą linkėdama ramybės. Beje, po vakarienės stalas nebuvo nurenkamas – maistas buvo paliekamas protėvių vėlėms."
             }
         ];
 
-        const STAGE2_QUESTIONS = [
+        // II etapas: 10 klausimų iš pamokos skaidrių
+        const STAGE2_QUIZ = [
             {
                 emoji: "📅",
                 question: "Kurią dieną Lietuvoje švenčiamos Kūčios?",
                 options: [
-                    "Gruodžio 24-ąją (gruodžio 24 d. vakarą)",
-                    "Gruodžio 25-ąją ryte",
-                    "Gruodžio 31-ąją vakare"
+                    "Gruodžio 24 d. (Kalėdų išvakarėse)",
+                    "Gruodžio 25 d. ryte",
+                    "Gruodžio 31 d. vakare"
                 ],
                 correct: 0,
-                explanation: "Kūčios Lietuvoje švenčiamos gruodžio 24-osios vakarą – tai Kalėdų išvakarės, kai šeima susirenka prie bendro stalo."
-            },
-            {
-                emoji: "🍽️",
-                question: "Kiek tradicinių patiekalų dažnai ruošiama ant Kūčių stalo ir kokie jie?",
-                options: [
-                    "12 pasninko patiekalų (be mėsos: kūčia, kūčiukai, silkė, grybai, kisielius ir kt.)",
-                    "12 mėsos patiekalų su kepta kalakutiena",
-                    "5 patiekalai tik iš saldumynų"
-                ],
-                correct: 0,
-                explanation: "Ant Kūčių stalo dažnai ruošiama 12 pasninko patiekalų (be mėsos), o pats skaičius siejamas su 12 mėnesių arba 12 apaštalų."
-            },
-            {
-                emoji: "🔮",
-                question: "Kokius Kūčių vakaro burtus seniau naudodavo spėjimams?",
-                options: [
-                    "Batų metimą, šiaudo traukimą, vaško figūrų aiškinimą, obuolio sėklų stebėjimą ir sapnus",
-                    "Fejerverkų leidimą ir dovanų skaičiavimą",
-                    "Tik kompiuterinius žaidimus"
-                ],
-                correct: 0,
-                explanation: "Senieji Kūčių burtai – batų metimas, šiaudo traukimas, vaško figūros, obuolio sėklos ar sapnai – buvo žaismingi simboliniai papročiai."
-            },
-            {
-                emoji: "🏛️",
-                question: "Kada šiaudinių sodų rišimo tradicija įrašyta į UNESCO nematerialaus kultūros paveldo sąrašą ir kokia jos pagrindinė forma?",
-                options: [
-                    "2023 m. gruodžio 5 d.; dažna forma primena rombą (dvi piramides, sujungtas pagrindais)",
-                    "2001 m. sausio 1 d.; pagrindinė forma – kubas",
-                    "2010 m. gegužės 9 d.; rišama tik iš popieriaus"
-                ],
-                correct: 0,
-                explanation: "2023 m. gruodžio 5 d. šiaudinių sodų rišimo tradicija įrašyta į UNESCO sąrašą; šiaudai dažniausiai rugių ar javų, o forma neretai primena rombą."
-            },
-            {
-                emoji: "✂️",
-                question: "Kas būdinga lietuviškiems popieriaus karpiniams?",
-                options: [
-                    "Išlanksčius sulankstytą ir iškarpytą popierių atsiveria simetriškas ornamentas, o vienas atpažįstamiausių motyvų – „Gyvybės medis“",
-                    "Jie gaminami tik iš metalo lakštų be lankstymo",
-                    "Išlanksčius raštas visada išnyksta"
-                ],
-                correct: 0,
-                explanation: "Lietuviškuose popieriaus karpiniuose išlanksčius popierių atsiveria simetriškas ornamentas, o „Gyvybės medis“ – vienas atpažįstamiausių motyvų."
-            },
-            {
-                emoji: "🎄",
-                question: "Kada, pagal pristatymo skaidres, pirmą kartą paminėta Kalėdų eglutė Lietuvoje ir kuo ją puošdavo?",
-                options: [
-                    "1853 m. Vainute paminėjo Antanas Baranauskas; puošdavo obuoliukais, riešutais, saldainiais, sausainiais ir šiaudiniais žaisliukais",
-                    "1700 m. Vilniuje; puošdavo tik elektrinėmis lemputėmis",
-                    "1950 m. Klaipėdoje; puošdavo tik plastiku"
-                ],
-                correct: 0,
-                explanation: "Kalėdų eglutę Lietuvoje 1853 m. Vainute užrašuose paminėjo Antanas Baranauskas, o puošdavo natūraliais ir rankų darbo papuošimais."
+                fact: "Kūčios Lietuvoje švenčiamos gruodžio 24-osios vakarą – tai ramybės, susikaupimo ir šeimos vakarienės metas."
             },
             {
                 emoji: "🇮🇪",
-                question: "Kuo skiriasi Kūčių ir Kalėdų tradicijos Lietuvoje bei Airijoje?",
+                question: "Ką Airijoje vaikai palieka Kalėdų Seneliui (Santa Claus) Kūčių vakarą?",
                 options: [
-                    "Lietuvoje svarbios gruodžio 24 d. Kūčios ir pasninkas, o Airijoje pagrindinė šventė – gruodžio 25 d., kur vaikai palieka sausainius, pieną ir laišką Santa Claus",
-                    "Airijoje Kūčios švenčiamos gruodžio 24 d. su 12 pasninko patiekalų, o Lietuvoje – gruodžio 25 d.",
-                    "Šiose šalyse nėra jokių skirtumų ar panašumų"
+                    "Sausainius, pieną ir laišką",
+                    "Kūčiukus ir spanguolių kisielių",
+                    "Raugintų kopūstų ir silkės"
                 ],
                 correct: 0,
-                explanation: "Lietuvoje akcentuojamos gruodžio 24 d. Kūčios ir pasninko stalas, o Airijoje pagrindinė diena – gruodžio 25 d., kai vaikai palieka sausainius, pieną ir laišką Santa Claus."
-            }
-        ];
-
-        const STAGE3_WORDS = [
-            {
-                word: "KALĖDAITIS",
-                emoji: "🫓",
-                clue: "Paplotėlis, kuriuo Kūčių vakarą (gruodžio 24 d.) šeima dalijasi linkėdama gero ir ramybės.",
-                fact: "Dalijimasis kalėdaičiu Kūčių vakarą simbolizuoja šeimos bendrystę, gerus linkėjimus ir taiką."
+                fact: "Airijoje pagrindinė šventė yra gruodžio 25 d., o išvakarėse vaikai prie židinio ar eglutės palieka sausainių, pieno ir laišką Santa Claus."
             },
             {
-                word: "KŪČIUKAI",
-                emoji: KUCIUKAI_SVG,
-                clue: "Maži kieti kepinėliai su aguonomis, dažnai valgomi su aguonpieniu.",
-                fact: "Kūčiukai kartu su aguonpieniu – vienas ryškiausių lietuviško Kūčių stalo akcentų."
-            },
-            {
-                word: "SODAS",
-                emoji: "✨",
-                clue: "Tradicinė erdvinė puošmena iš rugių ar javų šiaudelių (2023 m. gruodžio 5 d. įtraukta į UNESCO paveldą).",
-                fact: "Šiaudinių sodų rišimo tradicija 2023 m. gruodžio 5 d. įrašyta į UNESCO nematerialaus kultūros paveldo sąrašą."
-            },
-            {
-                word: "KARPINYS",
-                emoji: "✂️",
-                clue: "Iš popieriaus lankstant ir kerpant kuriamas simetriškas ornamentas (pvz., „Gyvybės medis“).",
-                fact: "Išlanksčius sulankstytą ir iškarpytą popierių atsiveria simetriškas ornamentas."
-            }
-        ];
-
-        const STRAW_PREDICTIONS = [
-            {
-                visual: "🌾✨",
-                title: "Ilgas Kūčių šiaudas!",
-                text: "Pagal senolių spėjimus, ilgas šiaudas žada ilgą, gražų ir sėkmingą kelią – tegu ateinantys metai būna kupini žinių, džiaugsmo ir gerų darbų!"
-            },
-            {
-                visual: "🌿🌟",
-                title: "Šakotas šiaudas!",
-                text: "Šakotas šiaudas primena įvairius gyvenimo kelius ir naujas patirtis – laukia įdomūs atradimai, draugystės ir šiltos akimirkos su artimaisiais."
-            },
-            {
-                visual: "🌾💛",
-                title: "Tvirtas javų šiaudas!",
-                text: "Kaip tvirti rugių ar javų šiaudeliai sodui, taip ir tau linkime stiprybės, darnos, kūrybiškumo bei jaukios šventinės šviesos."
-            },
-            {
-                visual: "✨🌾",
-                title: "Šviesus šiaudas!",
-                text: "Po žiemos saulėgrįžos dienos ilgėja ir šviesos daugėja – tegu ateinantys metai tau atneša ramybę, sveikatą ir gausą!"
-            }
-        ];
-
-        const STAGE2_QUESTIONS = [
-            {
-                emoji: "🍽️",
-                question: "Kiek tradicinių patiekalų turi būti ant Kūčių stalo ir ką šis skaičius simbolizuoja?",
+                emoji: "🕯️",
+                question: "Kiek laiko trunka Adventas ir ką simbolizuoja trečiojo sekmadienio rožinė žvakė?",
                 options: [
-                    "12 patiekalų – 12 metų mėnesių (ir 12 apaštalų)",
-                    "7 patiekalai – 7 savaitės dienas",
-                    "24 patiekalai – 24 paros valandas"
+                    "Apie 4 savaites; džiaugsmą, nes Kalėdos jau arti",
+                    "2 savaites; žiemos pradžią",
+                    "1 savaitę; Naujųjų metų laukimą"
                 ],
                 correct: 0,
-                explanation: "Ant Kūčių stalo ruošiama 12 patiekalų – po vieną kiekvienam metų mėnesiui, kad visi metai būtų sotūs ir dosnūs!"
+                fact: "Adventas trunka apie 4 savaites. Vainike uždegamos 3 violetinės ir 1 rožinė žvakė – rožinė simbolizuoja džiaugsmą, kad Kalėdos jau visai arti!"
             },
             {
                 emoji: "🌾",
-                question: "Ką reiškia senolių burtas, kai iš po staltiesės ištraukiamas labai ilgas ir tiesus šiaudas?",
+                question: "Kas dedama po balta Kūčių staltiese ir ką tai primena?",
                 options: [
-                    "Kad rytoj reikės anksti keltis",
-                    "Kad laukia ilgas, laimingas ir sėkmingas gyvenimas",
-                    "Kad žiemą bus labai daug sniego"
-                ],
-                correct: 1,
-                explanation: "Ilgas ir tiesus šiaudas žada ilgą, gražų ir sėkmingą gyvenimą, o šakotas – daug įdomių nuotykių!"
-            },
-            {
-                emoji: "🐄",
-                question: "Koks stebuklas, pasak senolių pasakojimų, įvyksta Kūčių naktį lygiai vidurnaktį?",
-                options: [
-                    "Visos eglutės miške pražysta aukso žiedais",
-                    "Tvarte gyvuliai prabyla žmonių kalba",
-                    "Upėse vanduo virsta saldžiu medumi"
-                ],
-                correct: 1,
-                explanation: "Senoliai tikėjo, kad Kūčių vidurnaktį gyvuliai prabyla žmonių kalba ir pasakoja, kaip su jais elgėsi šeimininkai."
-            },
-            {
-                emoji: "🪑",
-                question: "Kodėl prie Kūčių stalo visada paliekama viena tuščia lėkštė ir vieta?",
-                options: [
-                    "Netikėtam keleiviui ir išėjusiems protėviams atminti",
-                    "Kad būtų kur padėti dovanas",
-                    "Kalėdų Seneliui, kai jis nusileis kaminu"
+                    "Šienas; primena senąsias derliaus tradicijas ir kūdikėlį Jėzų ėdžiose",
+                    "Eglės šakelės; primena miško žvėris",
+                    "Baltos plunksnos; primena pirmąjį sniegą"
                 ],
                 correct: 0,
-                explanation: "Tuščia lėkštė skirta mirusių artimųjų vėlėms prisiminti bei netikėtam svečiui, kuriam Kūčių vakarą durys visada atviros."
-            },
-            {
-                emoji: "🕯️",
-                question: "Kiek žvakių yra Advento vainike ir ką jos simbolizuoja?",
-                options: [
-                    "3 žvakės – žiemos mėnesius",
-                    "4 žvakės – keturias Advento savaites (Viltį, Tikėjimą, Džiaugsmą ir Ramybę)",
-                    "5 žvakės – penkis žemynus"
-                ],
-                correct: 1,
-                explanation: "Advento vainike uždegamos 4 žvakės – po vieną kiekvieną sekmadienį, laukiant šv. Kalėdų."
+                fact: "Po balta staltiese tiesiamas šienas primena senąsias žemdirbių derliaus tradicijas bei krikščioniškąją istoriją apie kūdikėlį Jėzų, paguldytą ėdžiose."
             },
             {
                 emoji: "✨",
-                question: "Koks unikalus lietuvių liaudies dirbinys iš rugių šiaudų kabinamas palubėje per Kalėdas?",
+                question: "Iš ko tradiciškai rišami šiaudiniai sodai ir kokia jų pagrindinė geometrinė forma?",
                 options: [
-                    "Šiaudinis sodas (dangaus ir darnos simbolis)",
-                    "Šiaudinė skrybėlė",
-                    "Šiaudinis kilimas"
+                    "Iš javų/rugių šiaudų; rombas (dvi keturkampės piramidės)",
+                    "Iš popieriaus juostelių; apskritimas",
+                    "Iš medžio šakelių; kubas"
                 ],
                 correct: 0,
-                explanation: "Šiaudinis sodas – nuostabus geometrinis kūrinys, įtrauktas į UNESCO nematerialaus kultūros paveldo sąrašą!"
+                fact: "Šiaudiniai sodai rišami iš rugių ar kitų javų šiaudelių, o jų pagrindinė forma – erdvinis rombas (dvi pagrindais sujungtos keturkampės piramidės)."
+            },
+            {
+                emoji: "🏛️",
+                question: "Kada lietuviškų šiaudinių sodų rišimo tradicija įrašyta į UNESCO nematerialaus kultūros paveldo sąrašą?",
+                options: [
+                    "2023 m. gruodžio 5 d.",
+                    "2015 m. gruodžio 24 d.",
+                    "2000 m. sausio 1 d."
+                ],
+                correct: 0,
+                fact: "2023 m. gruodžio 5 d. lietuviškų šiaudinių sodų rišimo tradicija buvo oficialiai įrašyta į UNESCO nematerialaus kultūros paveldo sąrašą!"
+            },
+            {
+                emoji: "✂️",
+                question: "Koks motyvas yra vienas atpažįstamiausių lietuviškų popieriaus karpinių?",
+                options: [
+                    "Gyvybės medis",
+                    "Jūros banga",
+                    "Geležinis vilkas"
+                ],
+                correct: 0,
+                fact: "Išlanksčius sulankstytą ir iškarpytą popierių atsiveria simetriškas ornamentas, o „Gyvybės medis“ – vienas gražiausių ir atpažįstamiausių jo motyvų."
+            },
+            {
+                emoji: "🎄",
+                question: "Kada ir kur pirmą kartą Lietuvoje užrašuose paminėta Kalėdų eglutė?",
+                options: [
+                    "1853 m. Vainute, paminėjo Antanas Baranauskas",
+                    "1918 m. Vilniuje, paminėjo Jonas Basanavičius",
+                    "1795 m. Kaune, paminėjo Kristijonas Donelaitis"
+                ],
+                correct: 0,
+                fact: "Kalėdų eglutę Lietuvoje 1853 m. Vainute savo užrašuose paminėjo poetas Antanas Baranauskas. Seniau eglutes puošdavo obuoliukais, riešutais ir šiaudiniais žaisliukais."
+            },
+            {
+                emoji: "🥣",
+                question: "Kuo tradiciškai valgomi kūčiukai?",
+                options: [
+                    "Su aguonpieniu",
+                    "Su grietine ir uogiene",
+                    "Su sviestu ir sūriu"
+                ],
+                correct: 0,
+                fact: "Kūčiukai tradiciškai užpilami saldžiu aguonpieniu arba valgomi sausi prie spanguolių kisieliaus."
+            },
+            {
+                emoji: "🔮",
+                question: "Ką Kūčių burtuose reiškia į duris atsisukęs mestas batas arba perpjauto obuolio žvaigždės formos sėklos?",
+                options: [
+                    "Batas į duris – išvykimą/kelionę, žvaigždė obuolyje – sėkmę ir gerą ženklą",
+                    "Abiejais atvejais tai reiškia šaltą žiemą",
+                    "Batas reiškia naujus drabužius, o obuolys – prastą derlių"
+                ],
+                correct: 0,
+                fact: "Jei mestas batas nukrypsta nosimi į duris – laukia kelionė ar pokyčiai, o perpjovus obuolį ir pamačius taisyklingą žvaigždutę – laukia sėkmė ir laimė!"
             }
         ];
 
+        // III etapas: 5 žodžiai
         const STAGE3_WORDS = [
             {
                 word: "KALĖDAITIS",
-                emoji: "🫓",
-                clue: "Plonas baltas paplotėlis, kurį laužome ir dalijamės Kūčių vakaro pradžioje.",
-                fact: "Kalėdaitis dar vadinamas plotkele. Dalindamiesi juo linkime vieni kitiems ramybės ir santarvės."
+                svg: SVGS.kaledaitis,
+                clue: "Plonas baltas paplotėlis, kuriuo Kūčių vakarą šeima dalijasi linkėdama ramybės ir santarvės.",
+                fact: "Kalėdaitis dar vadinamas plotkele. Tai vienybės, susitaikymo ir gerų linkėjimų simbolis."
             },
             {
                 word: "KŪČIUKAI",
-                emoji: KUCIUKAI_SVG,
-                clue: "Maži traškūs kepinėliai su aguonomis, kuriuos valgome Kūčių vakarą.",
-                fact: "Senovėje kūčiukai buvo vadinami prėskučiais arba šližikais!"
+                svg: SVGS.kuciukai,
+                clue: "Maži apskrudę tešlos kepinėliai su aguonomis, valgomi su aguonpieniu.",
+                fact: "Kūčiukai (seniau vadinti prėskučiais arba šližikais) – neatsiejamas lietuviško Kūčių stalo valgis."
             },
             {
                 word: "ADVENTAS",
-                emoji: "🕯️",
-                clue: "Keturias savaites trunkantis ramybės ir susikaupimo laikotarpis prieš Kalėdas.",
-                fact: "Žodis „Adventas“ lotyniškai reiškia „atėjimą“ – tai šviesos sugrįžimo laukimas."
+                svg: SVGS.adventas,
+                clue: "Apie 4 savaites trunkantis ramybės ir Kalėdų laukimo laikotarpis su keturių žvakių vainiku.",
+                fact: "Advento vainike dega 3 violetinės ir 1 rožinė žvakė, primenanti artėjantį Kalėdų džiaugsmą."
             },
             {
                 word: "SODAS",
-                emoji: "✨",
-                clue: "Tradicinis erdvinis lietuvių papuošalas, suvertas iš rugių šiaudelių (Šiaudinis ...).",
-                fact: "Tikima, kad virš stalo kabantis ir lengvai besisukantis šiaudinis sodas apvalo namus nuo blogų minčių."
+                svg: SVGS.sodas,
+                clue: "Erdvinis rombo formos dirbinys iš javų šiaudų, 2023 m. įtrauktas į UNESCO sąrašą.",
+                fact: "Virš Kūčių stalo kabantis šiaudinis sodas simbolizuoja darną, dangaus skliautą ir pasaulio medį."
+            },
+            {
+                word: "SAULĖGRĮŽA",
+                svg: SVGS.saulegriza,
+                clue: "Gamtos virsmas gruodžio pabaigoje, kai po ilgiausios nakties dienos vėl pradeda ilgėti.",
+                fact: "Žiemos saulėgrįža senoliams reiškė šviesos pergalę prieš tamsą ir naujo gamtos rato pradžią."
             }
         ];
 
-        const STRAW_PREDICTIONS = [
+        // Finalo Kūčių šiaudų burtai
+        const STRAW_WISHES = [
             {
-                visual: "🌾✨",
-                title: "Ilgas ir tiesus auksinis šiaudas!",
-                text: "Ateinančiais metais tavęs laukia didelė sėkmė moksluose, puikūs pažymiai ir daugybė įdomių atradimų!"
+                title: "🌾 Ilgas ir tiesus auksinis šiaudas!",
+                text: "Laukia ilgas, sėkmingas ir džiugus kelias! Ateinančiais metais lengvai įveiksi visus iššūkius, o mokykloje lydės puikūs pasiekimai."
             },
             {
-                visual: "🌿🌟",
-                title: "Šakotas ir linksmas šiaudas!",
-                text: "Šie metai bus kupini nuotykių, naujų draugų, kelionių ir smagių išvykų su klase bei šeima!"
+                title: "🌿 Šakotas ir linksmas šiaudas!",
+                text: "Ateinantys metai bus kupini įdomių kelionių, naujų draugysčių, smagių nuotykių ir kūrybiškų atradimų!"
             },
             {
-                visual: "🌾💛",
-                title: "Storas ir tvirtas šiaudas!",
-                text: "Turėsi daug energijos, stiprybės ir kūrybiškumo – įgyvendinsi net pačias drąsiausias savo idėjas!"
+                title: "✨ Tvirtas javų šiaudas!",
+                text: "Turėsi daug stiprybės, sveikatos ir geros nuotaikos – tegu kiekviena diena būna šviesi ir jauki kaip Kūčių vakaras!"
             },
             {
-                visual: "✨🌾",
-                title: "Šiaudas su varpa viršūnėje!",
-                text: "Tai gausos ir laimės ženklas! Tavo pastangos bus pastebėtos ir įvertintos, o namuose visada skambės juokas."
+                title: "🌟 Šiaudas su pilna varpa!",
+                text: "Tai gausos ir laimės ženklas! Tavo pastangos ir gerumas sugrįš su kaupu, o namuose visada skambės juokas."
             }
         ];
 
         /* =========================================================
-           3. ŽAIDIMO BŪSENA IR VALDYMAS
+           4. ŽAIDIMO BŪSENA
            ========================================================= */
-        let gameState = {
-            playerName: "",
+        const state = {
+            playerName: "Mokinys",
             mode: "full", // "full" arba "single"
             score: 0,
-            currentStage: 0,
-            // Etapas 1
-            s1Items: [],
             s1Index: 0,
-            // Etapas 2
-            s2Questions: [],
             s2Index: 0,
-            // Etapas 3
-            s3Words: [],
             s3Index: 0,
-            s3CurrentGuess: [],
-            s3Scrambled: [],
-            s3HintUsed: false,
-            // Burtas
-            strawPulled: false
+            s3Slots: [],
+            s3Pool: [],
+            strawDone: false
         };
 
-        function shuffleArray(arr) {
-            const copy = [...arr];
+        /* =========================================================
+           5. PAGALBINĖS FUNKCIJOS
+           ========================================================= */
+        function $(id) {
+            return document.getElementById(id);
+        }
+
+        function addScore(pts) {
+            state.score = Math.max(0, state.score + pts);
+            $('score-value').textContent = state.score;
+            const pill = $('score-pill');
+            pill.classList.add('bump');
+            setTimeout(function() {
+                pill.classList.remove('bump');
+            }, 220);
+        }
+
+        function switchScreen(screenId) {
+            const allScreens = ['screen-start', 'screen-stage1', 'screen-stage2', 'screen-stage3', 'screen-finale'];
+            allScreens.forEach(function(id) {
+                $(id).classList.add('hidden');
+            });
+            $(screenId).classList.remove('hidden');
+
+            const indicator = $('stage-indicator');
+            if (screenId === 'screen-stage1') {
+                indicator.textContent = "I etapas: Kūčių stalas";
+                indicator.classList.remove('hidden');
+            } else if (screenId === 'screen-stage2') {
+                indicator.textContent = "II etapas: Viktorina";
+                indicator.classList.remove('hidden');
+            } else if (screenId === 'screen-stage3') {
+                indicator.textContent = "III etapas: Slaptas žodis";
+                indicator.classList.remove('hidden');
+            } else {
+                indicator.classList.add('hidden');
+            }
+        }
+
+        function readPlayerName() {
+            const val = $('input-player-name').value.trim();
+            return val.length > 0 ? val : "Šventinis Keliautojas";
+        }
+
+        function shuffle(list) {
+            const copy = list.slice();
             for (let i = copy.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
+                const tmp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = tmp;
             }
             return copy;
         }
 
-        function updateScore(points) {
-            gameState.score = Math.max(0, gameState.score + points);
-            const el = document.getElementById('score-display');
-            el.textContent = gameState.score;
-            el.parentElement.classList.add('scale-110');
-            setTimeout(() => el.parentElement.classList.remove('scale-110'), 200);
-        }
+        /* =========================================================
+           6. PRADŽIOS IR NAVIGACIJOS VALDYMAS
+           ========================================================= */
+        function beginGame(mode, startStage) {
+            soundClick();
+            state.playerName = readPlayerName();
+            state.mode = mode;
+            state.score = 0;
+            state.strawDone = false;
+            $('score-value').textContent = "0";
 
-        function showScreen(screenId) {
-            const screens = ['screen-start', 'screen-stage1', 'screen-stage2', 'screen-stage3', 'screen-finale'];
-            screens.forEach(id => {
-                document.getElementById(id).classList.add('hidden');
-            });
-            const active = document.getElementById(screenId);
-            active.classList.remove('hidden');
-            active.classList.remove('pop-in');
-            void active.offsetWidth;
-            active.classList.add('pop-in');
-
-            const badge = document.getElementById('stage-badge');
-            if (screenId === 'screen-stage1') {
-                badge.classList.remove('hidden');
-                badge.textContent = "I etapas: Kūčių stalas";
-            } else if (screenId === 'screen-stage2') {
-                badge.classList.remove('hidden');
-                badge.textContent = "II etapas: Senolių burtai";
-            } else if (screenId === 'screen-stage3') {
-                badge.classList.remove('hidden');
-                badge.textContent = "III etapas: Slaptas žodis";
-            } else {
-                badge.classList.add('hidden');
-            }
-        }
-
-        function getPlayerName() {
-            const input = document.getElementById('player-name').value.trim();
-            return input || "Šventinis Keliautojas";
-        }
-
-        function startFullAdventure() {
-            playClickSound();
-            gameState.playerName = getPlayerName();
-            gameState.mode = "full";
-            gameState.score = 0;
-            gameState.strawPulled = false;
-            updateScore(0);
-            initStage1();
-        }
-
-        function startSingleStage(stageNum) {
-            playClickSound();
-            gameState.playerName = getPlayerName();
-            gameState.mode = "single";
-            gameState.score = 0;
-            gameState.strawPulled = false;
-            updateScore(0);
-            if (stageNum === 1) initStage1();
-            if (stageNum === 2) initStage2();
-            if (stageNum === 3) initStage3();
-        }
-
-        function confirmGoHome() {
-            if (!document.getElementById('screen-start').classList.contains('hidden')) return;
-            playClickSound();
-            document.getElementById('custom-modal').classList.remove('hidden');
-        }
-
-        function closeModal() {
-            playClickSound();
-            document.getElementById('custom-modal').classList.add('hidden');
-        }
-
-        function resetToHome() {
-            playClickSound();
-            document.getElementById('custom-modal').classList.add('hidden');
-            showScreen('screen-start');
+            if (startStage === 1) startStage1();
+            else if (startStage === 2) startStage2();
+            else if (startStage === 3) startStage3();
         }
 
         /* =========================================================
-           4. I ETAPAS: KŪČIŲ STALO PASLAPTYS
+           7. I ETAPAS – KŪČIŲ STALO PASLAPTYS
            ========================================================= */
-        function initStage1() {
-            gameState.currentStage = 1;
-            gameState.s1Items = shuffleArray(STAGE1_ITEMS);
-            gameState.s1Index = 0;
-            document.getElementById('s1-total').textContent = gameState.s1Items.length;
-            showScreen('screen-stage1');
-            renderStage1Item();
+        function startStage1() {
+            state.s1Index = 0;
+            switchScreen('screen-stage1');
+            renderStage1();
         }
 
-        function renderStage1Item() {
-            const item = gameState.s1Items[gameState.s1Index];
-            document.getElementById('s1-progress').textContent = gameState.s1Index + 1;
-            document.getElementById('s1-emoji').innerHTML = item.emoji;
-            document.getElementById('s1-item-name').textContent = item.name;
-            document.getElementById('s1-item-hint').textContent = item.hint;
+        function renderStage1() {
+            const dish = STAGE1_DISHES[state.s1Index];
+            $('s1-counter').textContent = (state.s1Index + 1) + " / " + STAGE1_DISHES.length;
+            $('s1-svg').innerHTML = dish.svg;
+            $('s1-name').textContent = dish.name;
+            $('s1-desc').textContent = dish.desc;
 
-            const card = document.getElementById('s1-card');
-            card.className = "bg-slate-900/75 border-2 border-amber-400/30 rounded-2xl p-6 text-center mb-5 transition-all pop-in";
-
-            document.getElementById('s1-buttons').classList.remove('hidden');
-            document.getElementById('s1-feedback').classList.add('hidden');
+            const card = $('s1-card');
+            card.className = "dish-card";
+            $('s1-choices').classList.remove('hidden');
+            $('s1-feedback').classList.add('hidden');
         }
 
-        function answerStage1(choiceOnTable) {
-            const item = gameState.s1Items[gameState.s1Index];
-            const isCorrect = (choiceOnTable === item.isOnTable);
+        function handleStage1Choice(choseKucios) {
+            const dish = STAGE1_DISHES[state.s1Index];
+            const isCorrect = (choseKucios === dish.isKucios);
 
-            document.getElementById('s1-buttons').classList.add('hidden');
-            const fb = document.getElementById('s1-feedback');
-            const card = document.getElementById('s1-card');
+            $('s1-choices').classList.add('hidden');
+            const fb = $('s1-feedback');
+            const card = $('s1-card');
             fb.classList.remove('hidden');
 
             if (isCorrect) {
-                playSuccessSound();
-                updateScore(10);
-                card.classList.add('border-emerald-400', 'bg-emerald-950/40');
-                fb.className = "rounded-2xl p-4 mb-4 border border-emerald-400/50 bg-emerald-950/80 pop-in";
-                document.getElementById('s1-fb-icon').textContent = "🌟";
-                document.getElementById('s1-fb-title').textContent = "Puiku! +10 taškų";
-                document.getElementById('s1-fb-title').className = "font-extrabold text-base mb-1 text-emerald-300";
+                soundBellSuccess();
+                addScore(10);
+                card.classList.add('correct-card');
+                fb.className = "feedback-box ok";
+                $('s1-fb-title').textContent = "🌟 Teisingai! (+10 taškų)";
             } else {
-                playErrorSound();
-                card.classList.add('border-rose-400', 'bg-rose-950/40', 'shake');
-                fb.className = "rounded-2xl p-4 mb-4 border border-rose-400/50 bg-rose-950/80 pop-in";
-                document.getElementById('s1-fb-icon').textContent = "🤔";
-                document.getElementById('s1-fb-title').textContent = "Beveik! Prisiminkime taisyklę:";
-                document.getElementById('s1-fb-title').className = "font-extrabold text-base mb-1 text-rose-300";
+                soundSoftError();
+                card.classList.add('wrong-card');
+                fb.className = "feedback-box info";
+                $('s1-fb-title').textContent = "🕯️ Prisiminkime tradiciją:";
             }
 
-            document.getElementById('s1-fb-text').textContent = item.explanation;
+            $('s1-fb-text').textContent = dish.info;
+            $('btn-s1-next').textContent = (state.s1Index + 1 < STAGE1_DISHES.length)
+                ? "Kitas patiekalas ➜"
+                : (state.mode === "full" ? "Pereiti į II etapą ➜" : "Peržiūrėti diplomą ➜");
         }
 
-        function nextStage1Item() {
-            playClickSound();
-            gameState.s1Index++;
-            if (gameState.s1Index < gameState.s1Items.length) {
-                renderStage1Item();
+        function nextStage1() {
+            soundClick();
+            state.s1Index++;
+            if (state.s1Index < STAGE1_DISHES.length) {
+                renderStage1();
+            } else if (state.mode === "full") {
+                startStage2();
             } else {
-                if (gameState.mode === "full") {
-                    initStage2();
-                } else {
-                    showFinale();
-                }
+                openFinale();
             }
         }
 
         /* =========================================================
-           5. II ETAPAS: SENOLIŲ BURTAI IR TRADICIJOS
+           8. II ETAPAS – ŽINIŲ IR TRADICIJŲ VIKTORINA
            ========================================================= */
-        function initStage2() {
-            gameState.currentStage = 2;
-            gameState.s2Questions = shuffleArray(STAGE2_QUESTIONS);
-            gameState.s2Index = 0;
-            document.getElementById('s2-total').textContent = gameState.s2Questions.length;
-            showScreen('screen-stage2');
-            renderStage2Question();
+        function startStage2() {
+            state.s2Index = 0;
+            switchScreen('screen-stage2');
+            renderStage2();
         }
 
-        function renderStage2Question() {
-            const q = gameState.s2Questions[gameState.s2Index];
-            document.getElementById('s2-progress').textContent = gameState.s2Index + 1;
-            document.getElementById('s2-emoji').textContent = q.emoji;
-            document.getElementById('s2-question').textContent = q.question;
+        function renderStage2() {
+            const q = STAGE2_QUIZ[state.s2Index];
+            $('s2-counter').textContent = (state.s2Index + 1) + " / " + STAGE2_QUIZ.length;
+            $('s2-emoji').textContent = q.emoji;
+            $('s2-question').textContent = q.question;
 
-            const optionsContainer = document.getElementById('s2-options');
-            optionsContainer.innerHTML = "";
+            const container = $('s2-options');
+            container.innerHTML = "";
+            const letters = ["A", "B", "C"];
 
-            q.options.forEach((optText, idx) => {
+            q.options.forEach(function(optText, idx) {
                 const btn = document.createElement('button');
-                btn.className = "w-full p-4 rounded-2xl bg-slate-900/80 hover:bg-slate-800 border-2 border-amber-400/25 hover:border-amber-400/60 text-left font-bold text-sm sm:text-base text-white transition flex items-center gap-3";
-                btn.innerHTML = `<span class="w-7 h-7 rounded-full bg-amber-400/20 text-amber-300 flex items-center justify-center text-xs font-extrabold shrink-0">${['A', 'B', 'C'][idx]}</span><span>${optText}</span>`;
-                btn.onclick = () => answerStage2(idx, btn);
-                optionsContainer.appendChild(btn);
+                btn.type = "button";
+                btn.className = "quiz-opt-btn";
+                btn.innerHTML = '<span class="quiz-opt-letter">' + letters[idx] + '</span><span>' + optText + '</span>';
+                btn.addEventListener('click', function() {
+                    handleStage2Answer(idx, btn);
+                });
+                container.appendChild(btn);
             });
 
-            document.getElementById('s2-feedback').classList.add('hidden');
+            $('s2-feedback').classList.add('hidden');
         }
 
-        function answerStage2(selectedIndex, clickedBtn) {
-            const q = gameState.s2Questions[gameState.s2Index];
-            const buttons = document.getElementById('s2-options').querySelectorAll('button');
-            buttons.forEach(b => b.disabled = true);
+        function handleStage2Answer(selectedIdx, clickedBtn) {
+            const q = STAGE2_QUIZ[state.s2Index];
+            const allBtns = $('s2-options').querySelectorAll('button');
+            allBtns.forEach(function(b) { b.disabled = true; });
 
-            const isCorrect = (selectedIndex === q.correct);
-            const fb = document.getElementById('s2-feedback');
+            const isCorrect = (selectedIdx === q.correct);
+            const fb = $('s2-feedback');
             fb.classList.remove('hidden');
 
             if (isCorrect) {
-                playSuccessSound();
-                updateScore(15);
-                clickedBtn.className = "w-full p-4 rounded-2xl bg-emerald-900/90 border-2 border-emerald-400 text-left font-bold text-sm sm:text-base text-white flex items-center gap-3";
-                fb.className = "rounded-2xl p-4 border border-emerald-400/50 bg-emerald-950/80 pop-in";
-                document.getElementById('s2-fb-icon').textContent = "🎉";
-                document.getElementById('s2-fb-title').textContent = "Teisingas atsakymas! +15 taškų";
-                document.getElementById('s2-fb-title').className = "font-extrabold text-base mb-1 text-emerald-300";
+                soundBellSuccess();
+                addScore(15);
+                clickedBtn.classList.add('opt-correct');
+                fb.className = "feedback-box ok";
+                $('s2-fb-title').textContent = "🎉 Puikus atsakymas! (+15 taškų)";
             } else {
-                playErrorSound();
-                clickedBtn.className = "w-full p-4 rounded-2xl bg-rose-900/90 border-2 border-rose-400 text-left font-bold text-sm sm:text-base text-white flex items-center gap-3 shake";
-                buttons[q.correct].className = "w-full p-4 rounded-2xl bg-emerald-900/70 border-2 border-emerald-400/80 text-left font-bold text-sm sm:text-base text-white flex items-center gap-3";
-                fb.className = "rounded-2xl p-4 border border-rose-400/50 bg-rose-950/80 pop-in";
-                document.getElementById('s2-fb-icon').textContent = "📖";
-                document.getElementById('s2-fb-title').textContent = "Šįkart nepataikei, bet sužinojome kai ką įdomaus:";
-                document.getElementById('s2-fb-title').className = "font-extrabold text-base mb-1 text-rose-300";
+                soundSoftError();
+                clickedBtn.classList.add('opt-wrong');
+                allBtns[q.correct].classList.add('opt-correct');
+                fb.className = "feedback-box info";
+                $('s2-fb-title').textContent = "📖 Teisingas atsakymas paryškintas žaliai:";
             }
 
-            document.getElementById('s2-fb-text').textContent = q.explanation;
+            $('s2-fb-text').textContent = q.fact;
+            $('btn-s2-next').textContent = (state.s2Index + 1 < STAGE2_QUIZ.length)
+                ? "Kitas klausimas ➜"
+                : (state.mode === "full" ? "Pereiti į III etapą ➜" : "Peržiūrėti diplomą ➜");
         }
 
-        function nextStage2Question() {
-            playClickSound();
-            gameState.s2Index++;
-            if (gameState.s2Index < gameState.s2Questions.length) {
-                renderStage2Question();
+        function nextStage2() {
+            soundClick();
+            state.s2Index++;
+            if (state.s2Index < STAGE2_QUIZ.length) {
+                renderStage2();
+            } else if (state.mode === "full") {
+                startStage3();
             } else {
-                if (gameState.mode === "full") {
-                    initStage3();
-                } else {
-                    showFinale();
-                }
+                openFinale();
             }
         }
 
         /* =========================================================
-           6. III ETAPAS: SLAPTAS KALĖDŲ ŽODIS
+           9. III ETAPAS – SLAPTAS KALĖDŲ ŽODIS
            ========================================================= */
-        function initStage3() {
-            gameState.currentStage = 3;
-            gameState.s3Words = shuffleArray(STAGE3_WORDS);
-            gameState.s3Index = 0;
-            document.getElementById('s3-total').textContent = gameState.s3Words.length;
-            showScreen('screen-stage3');
-            renderStage3Word();
+        function startStage3() {
+            state.s3Index = 0;
+            switchScreen('screen-stage3');
+            renderStage3();
         }
 
-        function renderStage3Word() {
-            const item = gameState.s3Words[gameState.s3Index];
-            document.getElementById('s3-progress').textContent = gameState.s3Index + 1;
-            document.getElementById('s3-emoji').innerHTML = item.emoji;
-            document.getElementById('s3-clue').textContent = item.clue;
+        function renderStage3() {
+            const item = STAGE3_WORDS[state.s3Index];
+            $('s3-counter').textContent = "Žodis " + (state.s3Index + 1) + " / " + STAGE3_WORDS.length;
+            $('s3-svg').innerHTML = item.svg;
+            $('s3-clue').textContent = item.clue;
 
-            const letters = item.word.split('');
-            gameState.s3CurrentGuess = Array(letters.length).fill(null);
-            gameState.s3HintUsed = false;
+            const chars = item.word.split('');
+            state.s3Slots = new Array(chars.length).fill(null);
 
-            // Išmaišome raides taip, kad nesutaptų su pradiniu žodžiu
-            let scrambled = shuffleArray(letters.map((char, idx) => ({ char, id: idx, used: false })));
-            if (scrambled.map(x => x.char).join('') === item.word && letters.length > 1) {
-                scrambled.reverse();
+            let mixed = shuffle(chars.map(function(ch, idx) {
+                return { char: ch, id: idx, used: false };
+            }));
+            if (mixed.map(function(x) { return x.char; }).join('') === item.word && chars.length > 1) {
+                mixed.reverse();
             }
-            gameState.s3Scrambled = scrambled;
+            state.s3Pool = mixed;
 
-            document.getElementById('s3-feedback').classList.add('hidden');
-            document.getElementById('s3-clear-btn').disabled = false;
-            document.getElementById('s3-hint-btn').disabled = false;
+            $('s3-feedback').classList.add('hidden');
+            $('btn-s3-clear').disabled = false;
+            $('btn-s3-hint').disabled = false;
 
-            updateWordUI();
+            drawWordBoard();
         }
 
-        function updateWordUI() {
-            const slotsEl = document.getElementById('s3-slots');
-            const lettersEl = document.getElementById('s3-letters');
+        function drawWordBoard() {
+            const slotsEl = $('s3-slots');
+            const poolEl = $('s3-pool');
             slotsEl.innerHTML = "";
-            lettersEl.innerHTML = "";
+            poolEl.innerHTML = "";
 
-            // Atvaizduojame žodžio langelius
-            gameState.s3CurrentGuess.forEach((tileObj, slotIdx) => {
-                const slot = document.createElement('button');
-                slot.className = tileObj
-                    ? "w-10 h-12 sm:w-12 sm:h-14 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xl sm:text-2xl shadow-md flex items-center justify-center transition transform hover:scale-105"
-                    : "w-10 h-12 sm:w-12 sm:h-14 rounded-xl bg-slate-900/90 border-2 border-dashed border-amber-400/40 text-amber-200 font-bold text-xl flex items-center justify-center";
-                slot.textContent = tileObj ? tileObj.char : "";
-                if (tileObj && !tileObj.locked) {
-                    slot.onclick = () => removeLetterFromSlot(slotIdx);
+            state.s3Slots.forEach(function(tile, slotIdx) {
+                const slotBtn = document.createElement('button');
+                slotBtn.type = "button";
+                if (tile) {
+                    slotBtn.className = "letter-slot filled" + (tile.locked ? " locked" : "");
+                    slotBtn.textContent = tile.char;
+                    if (!tile.locked) {
+                        slotBtn.addEventListener('click', function() {
+                            returnSlotLetter(slotIdx);
+                        });
+                    }
+                } else {
+                    slotBtn.className = "letter-slot empty";
+                    slotBtn.textContent = "_";
                 }
-                slotsEl.appendChild(slot);
+                slotsEl.appendChild(slotBtn);
             });
 
-            // Atvaizduojame pasirenkamas raides
-            gameState.s3Scrambled.forEach((tileObj, tileIdx) => {
-                const btn = document.createElement('button');
-                btn.disabled = tileObj.used;
-                btn.className = tileObj.used
-                    ? "w-11 h-12 sm:w-12 sm:h-14 rounded-xl bg-white/5 border border-white/10 text-transparent cursor-default"
-                    : "w-11 h-12 sm:w-12 sm:h-14 rounded-xl bg-emerald-800/90 hover:bg-emerald-700 border-2 border-emerald-400/40 text-white font-extrabold text-xl sm:text-2xl shadow transition active:scale-90";
-                btn.textContent = tileObj.char;
-                btn.onclick = () => pickLetterTile(tileIdx);
-                lettersEl.appendChild(btn);
+            state.s3Pool.forEach(function(tile, poolIdx) {
+                const tileBtn = document.createElement('button');
+                tileBtn.type = "button";
+                tileBtn.className = "pool-tile";
+                tileBtn.textContent = tile.char;
+                tileBtn.disabled = tile.used;
+                tileBtn.addEventListener('click', function() {
+                    pickPoolLetter(poolIdx);
+                });
+                poolEl.appendChild(tileBtn);
             });
         }
 
-        function pickLetterTile(tileIdx) {
-            const emptySlot = gameState.s3CurrentGuess.findIndex(x => x === null);
-            if (emptySlot === -1) return;
+        function pickPoolLetter(poolIdx) {
+            const freeSlot = state.s3Slots.indexOf(null);
+            if (freeSlot === -1) return;
 
-            playClickSound();
-            const tile = gameState.s3Scrambled[tileIdx];
+            soundClick();
+            const tile = state.s3Pool[poolIdx];
             tile.used = true;
-            gameState.s3CurrentGuess[emptySlot] = tile;
+            state.s3Slots[freeSlot] = tile;
 
-            updateWordUI();
-            checkWordCompletion();
+            drawWordBoard();
+            verifyWord();
         }
 
-        function removeLetterFromSlot(slotIdx) {
-            const tile = gameState.s3CurrentGuess[slotIdx];
+        function returnSlotLetter(slotIdx) {
+            const tile = state.s3Slots[slotIdx];
             if (!tile || tile.locked) return;
 
-            playClickSound();
+            soundClick();
             tile.used = false;
-            gameState.s3CurrentGuess[slotIdx] = null;
-            updateWordUI();
+            state.s3Slots[slotIdx] = null;
+            drawWordBoard();
         }
 
-        function clearWordSlots() {
-            playClickSound();
-            gameState.s3CurrentGuess.forEach((tile, idx) => {
+        function clearStage3Slots() {
+            soundClick();
+            state.s3Slots.forEach(function(tile, idx) {
                 if (tile && !tile.locked) {
                     tile.used = false;
-                    gameState.s3CurrentGuess[idx] = null;
+                    state.s3Slots[idx] = null;
                 }
             });
-            updateWordUI();
+            drawWordBoard();
         }
 
-        function useWordHint() {
-            const targetWord = gameState.s3Words[gameState.s3Index].word;
-            const emptySlot = gameState.s3CurrentGuess.findIndex((tile, idx) => !tile || tile.char !== targetWord[idx]);
-            if (emptySlot === -1) return;
+        function revealOneLetter() {
+            const target = STAGE3_WORDS[state.s3Index].word;
+            let targetSlot = -1;
+            for (let i = 0; i < target.length; i++) {
+                if (!state.s3Slots[i] || state.s3Slots[i].char !== target[i]) {
+                    targetSlot = i;
+                    break;
+                }
+            }
+            if (targetSlot === -1) return;
 
-            const neededChar = targetWord[emptySlot];
-            // Jei tame langelyje buvo neteisinga raidė, grąžiname ją
-            if (gameState.s3CurrentGuess[emptySlot]) {
-                gameState.s3CurrentGuess[emptySlot].used = false;
+            const neededChar = target[targetSlot];
+            if (state.s3Slots[targetSlot]) {
+                state.s3Slots[targetSlot].used = false;
+                state.s3Slots[targetSlot] = null;
             }
 
-            // Surandame laisvą reikiamą raidę
-            let matchingTile = gameState.s3Scrambled.find(t => !t.used && t.char === neededChar);
-            if (!matchingTile) {
-                // Jei ji panaudota kitame neteisingame langelyje, atlaisviname
-                const wrongSlot = gameState.s3CurrentGuess.findIndex((t, i) => t && !t.locked && t.char === neededChar);
-                if (wrongSlot !== -1) {
-                    matchingTile = gameState.s3CurrentGuess[wrongSlot];
-                    gameState.s3CurrentGuess[wrongSlot] = null;
+            let foundTile = state.s3Pool.find(function(t) {
+                return !t.used && t.char === neededChar;
+            });
+
+            if (!foundTile) {
+                for (let j = 0; j < state.s3Slots.length; j++) {
+                    const st = state.s3Slots[j];
+                    if (st && !st.locked && st.char === neededChar) {
+                        foundTile = st;
+                        state.s3Slots[j] = null;
+                        break;
+                    }
                 }
             }
 
-            if (matchingTile) {
-                playClickSound();
-                matchingTile.used = true;
-                matchingTile.locked = true;
-                gameState.s3CurrentGuess[emptySlot] = matchingTile;
-                updateScore(-5);
-                updateWordUI();
-                checkWordCompletion();
+            if (foundTile) {
+                soundClick();
+                foundTile.used = true;
+                foundTile.locked = true;
+                state.s3Slots[targetSlot] = foundTile;
+                addScore(-5);
+                drawWordBoard();
+                verifyWord();
             }
         }
 
-        function checkWordCompletion() {
-            if (gameState.s3CurrentGuess.includes(null)) return;
+        function verifyWord() {
+            if (state.s3Slots.indexOf(null) !== -1) return;
 
-            const targetWord = gameState.s3Words[gameState.s3Index].word;
-            const formedWord = gameState.s3CurrentGuess.map(t => t.char).join('');
+            const target = STAGE3_WORDS[state.s3Index].word;
+            const current = state.s3Slots.map(function(t) { return t.char; }).join('');
 
-            if (formedWord === targetWord) {
-                playSuccessSound();
-                updateScore(20);
-                document.getElementById('s3-clear-btn').disabled = true;
-                document.getElementById('s3-hint-btn').disabled = true;
-                document.getElementById('s3-fb-text').textContent = gameState.s3Words[gameState.s3Index].fact;
-                document.getElementById('s3-feedback').classList.remove('hidden');
+            if (current === target) {
+                soundBellSuccess();
+                addScore(20);
+                $('btn-s3-clear').disabled = true;
+                $('btn-s3-hint').disabled = true;
+                $('s3-fb-text').textContent = STAGE3_WORDS[state.s3Index].fact;
+                $('s3-feedback').classList.remove('hidden');
+                $('btn-s3-next').textContent = (state.s3Index + 1 < STAGE3_WORDS.length)
+                    ? "Kitas žodis ➜"
+                    : "Užbaigti kelionę ir gauti diplomą 🏆";
             } else {
-                playErrorSound();
-                const slotsEl = document.getElementById('s3-slots');
-                slotsEl.classList.add('shake');
-                setTimeout(() => slotsEl.classList.remove('shake'), 400);
+                soundSoftError();
+                const slotsEl = $('s3-slots');
+                slotsEl.classList.add('shake-slots');
+                setTimeout(function() {
+                    slotsEl.classList.remove('shake-slots');
+                }, 380);
             }
         }
 
-        function nextStage3Word() {
-            playClickSound();
-            gameState.s3Index++;
-            if (gameState.s3Index < gameState.s3Words.length) {
-                renderStage3Word();
+        function nextStage3() {
+            soundClick();
+            state.s3Index++;
+            if (state.s3Index < STAGE3_WORDS.length) {
+                renderStage3();
             } else {
-                showFinale();
+                openFinale();
             }
         }
 
         /* =========================================================
-           7. PABAIGOS EKRANAS IR KŪČIŲ ŠIAUDO BURTAS
+           10. FINALO EKRANAS, ŠIAUDO BURTAS IR DIPLOMAS
            ========================================================= */
-        function showFinale() {
-            playFanfareSound();
-            showScreen('screen-finale');
+        function openFinale() {
+            soundFinale();
+            switchScreen('screen-finale');
 
-            document.getElementById('final-player-name').textContent = gameState.playerName;
-            document.getElementById('final-score').textContent = gameState.score;
+            $('final-name').textContent = state.playerName;
+            $('final-score').textContent = state.score;
 
-            // Nustatome šventinį titulą pagal taškus
-            let title = "Kalėdų stebuklų tyrinėtojas";
-            let icon = "🎄";
-            if (gameState.score >= 220) {
-                title = "Didysis Kūčių ir Kalėdų Išminčius";
-                icon = "👑";
-            } else if (gameState.score >= 140) {
-                title = "Lietuviškų tradicijų žinovas";
-                icon = "🌟";
-            }
-            document.getElementById('final-rank-title').textContent = title;
-            document.getElementById('final-badge-icon').textContent = icon;
-
-            // Atstatome burto būseną
-            document.getElementById('straw-choices').classList.remove('hidden');
-            document.getElementById('straw-result').classList.add('hidden');
+            // Atstatome šiaudų būseną
+            const strawBtns = $('straws-row').querySelectorAll('.straw-btn');
+            strawBtns.forEach(function(b) {
+                b.classList.remove('pulled');
+                b.disabled = false;
+            });
+            $('straw-wish-card').classList.add('hidden');
         }
 
-        function pullStraw(index) {
-            if (gameState.strawPulled) return;
-            gameState.strawPulled = true;
-            playSuccessSound();
+        function handleStrawPull(idx, btnEl) {
+            if (state.strawDone) return;
+            state.strawDone = true;
+            soundBellSuccess();
 
-            const prediction = STRAW_PREDICTIONS[index % STRAW_PREDICTIONS.length];
-            document.getElementById('straw-choices').classList.add('hidden');
-            document.getElementById('straw-visual').textContent = prediction.visual;
-            document.getElementById('straw-title').textContent = prediction.title;
-            document.getElementById('straw-prediction').textContent = prediction.text;
-            document.getElementById('straw-result').classList.remove('hidden');
+            btnEl.classList.add('pulled');
+            const wish = STRAW_WISHES[idx % STRAW_WISHES.length];
+            $('straw-wish-title').textContent = wish.title;
+            $('straw-wish-text').textContent = wish.text;
+            $('straw-wish-card').classList.remove('hidden');
         }
 
-        function copyResultText() {
-            playClickSound();
-            const rank = document.getElementById('final-rank-title').textContent;
-            const text = `🎄 ${gameState.playerName} įveikė „Kūčių ir Kalėdų Nuotykį: 12 Stebuklų Kelionę“!\n⭐ Surinkti taškai: ${gameState.score}\n🏆 Titulas: ${rank}`;
+        function copyResultToClipboard() {
+            soundClick();
+            const summary = '🎄 „Kūčių ir Kalėdų Nuotykis: 12 Stebuklų Kelionė“\n' +
+                            '👤 Mokinys (-ė): ' + state.playerName + '\n' +
+                            '⭐ Surinkti taškai: ' + state.score + ' tšk.';
 
-            const tempArea = document.createElement('textarea');
-            tempArea.value = text;
-            document.body.appendChild(tempArea);
-            tempArea.select();
+            const ta = document.createElement('textarea');
+            ta.value = summary;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
             try {
                 document.execCommand('copy');
-                const btnText = document.getElementById('copy-btn-text');
-                btnText.textContent = "✅ Nukopijuota!";
-                setTimeout(() => {
-                    btnText.textContent = "Nukopijuoti rezultatą mokytojai";
-                }, 2500);
-            } catch (err) {}
-            document.body.removeChild(tempArea);
+                $('copy-label').textContent = "✅ Rezultatas nukopijuotas!";
+                setTimeout(function() {
+                    $('copy-label').textContent = "Nukopijuoti rezultatą mokytojai";
+                }, 2600);
+            } catch (e) {}
+            document.body.removeChild(ta);
         }
 
         /* =========================================================
-           8. KRINTANČIŲ SNAIGIŲ ANIMACIJA (Canvas)
+           11. CSS SNAIGIŲ GENERAVIMAS
            ========================================================= */
-        function initSnowfall() {
-            const canvas = document.getElementById('snow-canvas');
-            const ctx = canvas.getContext('2d');
-            let width = canvas.width = window.innerWidth;
-            let height = canvas.height = window.innerHeight;
+        function createSnowflakes() {
+            const container = $('snow-container');
+            const symbols = ['❄', '❅', '❆', '•'];
+            const count = 34;
 
-            window.addEventListener('resize', () => {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-            });
-
-            const flakes = Array.from({ length: 55 }, () => ({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                r: Math.random() * 2.5 + 1,
-                speedY: Math.random() * 0.8 + 0.35,
-                speedX: Math.random() * 0.4 - 0.2,
-                opacity: Math.random() * 0.5 + 0.25
-            }));
-
-            function animateSnow() {
-                ctx.clearRect(0, 0, width, height);
-                flakes.forEach(f => {
-                    ctx.beginPath();
-                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(255, 250, 240, ${f.opacity})`;
-                    ctx.fill();
-
-                    f.y += f.speedY;
-                    f.x += f.speedX;
-
-                    if (f.y > height) {
-                        f.y = -5;
-                        f.x = Math.random() * width;
-                    }
-                    if (f.x > width) f.x = 0;
-                    if (f.x < 0) f.x = width;
-                });
-                requestAnimationFrame(animateSnow);
+            for (let i = 0; i < count; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snowflake';
+                flake.textContent = symbols[i % symbols.length];
+                flake.style.left = (Math.random() * 100) + '%';
+                flake.style.fontSize = (Math.random() * 11 + 10) + 'px';
+                flake.style.animationDuration = (Math.random() * 8 + 7) + 's';
+                flake.style.animationDelay = (Math.random() * 8) + 's';
+                container.appendChild(flake);
             }
-            animateSnow();
         }
 
-        window.onload = function () {
-            initSnowfall();
-        };
+        /* =========================================================
+           12. VISŲ MYGTUKŲ ĮVYKIŲ SUSIEJIMAS (DOMContentLoaded)
+           ========================================================= */
+        document.addEventListener('DOMContentLoaded', function() {
+            createSnowflakes();
+
+            // Viršutinė juosta
+            $('btn-home').addEventListener('click', function() {
+                if (!$('screen-start').classList.contains('hidden')) return;
+                soundClick();
+                $('confirm-modal').classList.remove('hidden');
+            });
+
+            $('btn-sound').addEventListener('click', function() {
+                soundOn = !soundOn;
+                $('sound-icon').textContent = soundOn ? '🔊' : '🔇';
+                if (soundOn) soundClick();
+            });
+
+            // Pradžios ekranas
+            $('btn-start-full').addEventListener('click', function() {
+                beginGame('full', 1);
+            });
+            $('btn-start-s1').addEventListener('click', function() {
+                beginGame('single', 1);
+            });
+            $('btn-start-s2').addEventListener('click', function() {
+                beginGame('single', 2);
+            });
+            $('btn-start-s3').addEventListener('click', function() {
+                beginGame('single', 3);
+            });
+
+            // I etapas
+            $('btn-s1-yes').addEventListener('click', function() {
+                handleStage1Choice(true);
+            });
+            $('btn-s1-no').addEventListener('click', function() {
+                handleStage1Choice(false);
+            });
+            $('btn-s1-next').addEventListener('click', nextStage1);
+
+            // II etapas
+            $('btn-s2-next').addEventListener('click', nextStage2);
+
+            // III etapas
+            $('btn-s3-clear').addEventListener('click', clearStage3Slots);
+            $('btn-s3-hint').addEventListener('click', revealOneLetter);
+            $('btn-s3-next').addEventListener('click', nextStage3);
+
+            // Finalo šiaudai ir mygtukai
+            const strawButtons = $('straws-row').querySelectorAll('.straw-btn');
+            strawButtons.forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    const idx = parseInt(btn.getAttribute('data-straw'), 10);
+                    handleStrawPull(idx, btn);
+                });
+            });
+
+            $('btn-copy-result').addEventListener('click', copyResultToClipboard);
+            $('btn-restart').addEventListener('click', function() {
+                soundClick();
+                switchScreen('screen-start');
+            });
+
+            // Modalas
+            $('btn-modal-cancel').addEventListener('click', function() {
+                soundClick();
+                $('confirm-modal').classList.add('hidden');
+            });
+            $('btn-modal-confirm').addEventListener('click', function() {
+                soundClick();
+                $('confirm-modal').classList.add('hidden');
+                switchScreen('screen-start');
+            });
+        });
+    })();
     </script>
 </body>
 </html>
